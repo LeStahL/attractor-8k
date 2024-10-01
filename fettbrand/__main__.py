@@ -21,7 +21,7 @@ from rtoml import loads, dumps
 
 
 class UniformLocation(IntEnum):
-    iTime = 0
+    iSample = 0
     iPass = 1
     iResolution = 2
     iChannel0 = 3
@@ -142,7 +142,7 @@ if __name__ == '__main__':
     parameters: list[float] = [0.] * 4
 
     while running:
-        glUniform1f(UniformLocation.iTime.value, track.curr_pos)
+        glUniform1i(UniformLocation.iSample.value, int(track.curr_pos * 44100))
         for index in range(2):
             glBindFramebuffer(GL_FRAMEBUFFER, framebuffers[index])
             glUniform1i(UniformLocation.iPass.value, index)

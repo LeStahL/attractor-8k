@@ -122,7 +122,7 @@ _glGenTextures:
 
 section _glBindTexture text
 _glBindTexture:
-    extern _glBindTexture@4
+    extern _glBindTexture@8
 
 section _glTexParameteri text
 _glTexParameteri:
@@ -135,6 +135,10 @@ _glTexImage2D:
 section _ExitProcess text
 _ExitProcess:
     extern _ExitProcess@4
+
+section _su_load_gmdls text
+_su_load_gmdls:
+    extern _su_load_gmdls@0
 
 section shadersource text
 %include "graphics.inc"
@@ -276,7 +280,7 @@ _WinMainCRTStartup:
 
     ; Prepare the synth    
 %ifdef SU_LOAD_GMDLS
-    call _su_load_gmdls
+    call _su_load_gmdls@0
 %endif ; SU_LOAD_GMDLS
 
     ; Render the track in the background
@@ -358,7 +362,7 @@ _WinMainCRTStartup:
     mov dword [glactivetexture], eax
 
     push glbindframebuffer
-    call _wlglGetProcAddress@4
+    call _wglGetProcAddress@4
     mov dword [glbindframebuffer], eax
 
     push glframebuffertexture2d
@@ -395,7 +399,8 @@ texture_setup_loop:
 
     ; glBindTexture(GL_TEXTURE_2D, texture);
     push GL_TEXTURE_2D
-    call _glBindTexture@4
+    push dword [textures + ebp]
+    call _glBindTexture@8
 
 	; glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
     push GL_LINEAR

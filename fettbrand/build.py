@@ -53,4 +53,16 @@ if __name__ == '__main__':
         ])
 
     # Link with Crinkler
-    
+    result: CompletedProcess = run([
+        args.crinkler,
+        '/subsystem:windows',
+        *list(map(lambda sourceFile: '{}.obj'.format(buildFolder / sourceFile.stem), sourceFiles)),
+        "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.10240.0\\um\\x86\\OpenGL32.Lib",
+        "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.10240.0\\um\\x86\\kernel32.Lib",
+        "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.10240.0\\um\\x86\\User32.Lib",
+        "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.10240.0\\um\\x86\\Gdi32.Lib",
+        "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.10240.0\\um\\x86\\WinMM.Lib",
+        '/out:{}'.format(str(buildFolder / 'fettbrand.exe'))
+        # /TINYIMPORT /UNSAFEIMPORT /UNALIGNCODE /REUSE:models
+        # ::/COMPMODE:veryslow /HASHTRIES:2400 /ORDERTRIES:20000 /REUSEMODE:OFF ^
+    ])

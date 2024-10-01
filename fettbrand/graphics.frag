@@ -85,7 +85,8 @@ const int SCENE_RINGS = 4;
 const int SCENE_MFNOISE = 5;
 
 int iPalette = int(mix(0., 4.9999, iParam.x));
-const int PALETTE_TRIP = 0;
+// const int PALETTE_TRIP = 0;
+const int PALETTE_SUNSET_2 = 0;
 const int PALETTE_REDGREEN = 1;
 const int PALETTE_SUNSET = 2;
 const int PALETTE_PINK_TURQOISE = 3;
@@ -328,14 +329,32 @@ void mainImageA( out vec4 fragColor, in vec2 fragCoord ) {
     
     //t = fract(log(state.y));
     //if(time < tmax)
-    if(iPalette == PALETTE_TRIP) {
-        fragColor.rgb = vec3(0.50,0.83,0.97)
-            +t*(vec3(-6.20,-6.17,-3.57)
-            +t*(vec3(38.71,34.22,6.78)
-            +t*(vec3(-79.51,-138.95,22.48)
-            +t*(vec3(95.74,312.27,-121.04)
-            +t*(vec3(-82.56,-317.09,167.55)
-            +t*(vec3(33.58,115.75,-72.30)
+    // if(iPalette == PALETTE_TRIP) {
+    //     fragColor.rgb = vec3(0.50,0.83,0.97)
+    //         +t*(vec3(-6.20,-6.17,-3.57)
+    //         +t*(vec3(38.71,34.22,6.78)
+    //         +t*(vec3(-79.51,-138.95,22.48)
+    //         +t*(vec3(95.74,312.27,-121.04)
+    //         +t*(vec3(-82.56,-317.09,167.55)
+    //         +t*(vec3(33.58,115.75,-72.30)
+    //     ))))));
+    // }
+    if(iPalette == PALETTE_SUNSET_2) {
+        fragColor.rgb = vec3(0.08,0.05,0.09)
+            +t*(vec3(3.52,3.82,2.35)
+            +t*(vec3(-14.40,-40.28,-25.36)
+            +t*(vec3(87.99,192.89,127.63)
+            +t*(vec3(-244.67,-380.23,-263.88)
+            +t*(vec3(267.83,325.77,238.54)
+            +t*(vec3(-100.26,-101.93,-79.30)
+        ))))));
+        vec3(0.02,0.12,0.10)
+            +t*(vec3(9.58,1.78,2.83)
+            +t*(vec3(-58.29,-17.28,-27.59)
+            +t*(vec3(208.58,114.21,124.44)
+            +t*(vec3(-388.72,-269.41,-237.55)
+            +t*(vec3(340.18,260.29,203.77)
+            +t*(vec3(-111.20,-89.66,-65.94)
         ))))));
     }
     if(iPalette == PALETTE_REDGREEN) {

@@ -14,6 +14,7 @@ numpy = "^2.1.1"
 just-playback = "^0.1.8"
 mido = "^1.3.2"
 python-rtmidi = "^1.5.8"
+rtoml = "^0.11.0"
 
 
 [build-system]

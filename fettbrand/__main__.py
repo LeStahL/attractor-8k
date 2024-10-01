@@ -16,6 +16,8 @@ from mido import (
     open_output,
     Message,
 )
+from pathlib import Path
+from rtoml import loads, dumps
 
 
 class UniformLocation(IntEnum):
@@ -160,6 +162,15 @@ if __name__ == '__main__':
                 # Escape or Control+Q quits the preview.
                 if event.key == pygame.K_ESCAPE or (event.key == pygame.K_q and pygame.key.get_mods() & pygame.KMOD_CTRL):
                     running = False
+
+                # F4 saves the params
+                if event.key == pygame.K_F4:
+                    parameterFile: Path = files(fettbrand) / 'parameters.toml'
+                    tomlObject: dict = loads(parameterFile.read_text()) if parameterFile.exists() else {
+                        'parameters': [],
+                    }
+                    tomlObject['parameters'].append(parameters)
+                    parameterFile.write_text(dumps(tomlObject))
 
         if hasNanoKontrol:
             for message in midiInput.iter_pending():

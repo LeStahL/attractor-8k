@@ -70,14 +70,13 @@ if __name__ == '__main__':
     glUniform2f(UniformLocation.iResolution.value, *resolution)
 
     running: bool = True
-    if args.freeze:
-        track.pause()
-
-    if args.mute:
-        track.set_volume(0)
 
     track.play()
     track.seek(args.startTime)
+    if args.mute:
+        track.set_volume(0)
+    if args.freeze:
+        track.pause()
 
     while running:
         glUniform1f(UniformLocation.iTime.value, track.curr_pos)

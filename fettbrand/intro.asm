@@ -1,3 +1,6 @@
+%define WIDTH 1920
+%define HEIGHT 1080
+
 %define UNIFORM_LOCATION_ISAMPLE 0
 %define UNIFORM_LOCATION_IPASS 1
 %define UNIFORM_LOCATION_IRESOLUTION 2
@@ -42,54 +45,101 @@
 %define GL_FRAMEBUFFER 0x8D40
 
 section _ShowCursorA text
+_ShowCursorA:
     extern _ShowCursor@4
+
 section _PeekMessageA text
 _PeekMessageA:
     extern _PeekMessageA@20
+
 section _GetAsyncKeyState text
 _GetAsyncKeyState:
     extern _GetAsyncKeyState@4
+
 section _CreateWindowExA text
 _CreateWindowExA:
     extern _CreateWindowExA@48
+
 section _GetDC text
 _GetDC:
     extern _GetDC@4
+
 section _SetPixelFormat text
 _SetPixelFormat:
     extern _SetPixelFormat@12
+
 section _wglCreateContext text
 _wglCreateContext:
     extern _wglCreateContext@4
+
 section _wglMakeCurrent text
 _wglMakeCurrent:
     extern _wglMakeCurrent@8
+
 section _SwapBuffers text
 _SwapBuffers:
     extern _SwapBuffers@4
+
 section _wglGetProcAddress text
 _wglGetProcAddress:
     extern _wglGetProcAddress@4
+
 section _glRecti text
 _glRecti:
     extern _glRecti@16
+
 section _CreateThread text
 _CreateThread:
     extern _CreateThread@24
+
 section _Get_waveOutOpenDC text
 _waveOutOpen:
     extern _waveOutOpen@24
+
 section _waveOutWrite text
 _waveOutWrite:
     extern _waveOutWrite@12
+
 section _waveOutGetPosition text
 _waveOutGetPosition:
     extern _waveOutGetPosition@12
 
+section _ChangeDisplaySettings text
+_ChangeDisplaySettingsA:
+    extern _ChangeDisplaySettingsA@8
+
+section _ChoosePixelFormat text
+_ChoosePixelFormat:
+    extern _ChoosePixelFormat@8
+
+section _wlglGetProcAddress text
+_wlglGetProcAddress:
+    extern _wlglGetProcAddress@4
+
+section _glGenTextures text
+_glGenTextures:
+    extern _glGenTextures@8
+
+section _glBindTexture text
+_glBindTexture:
+    extern _glBindTexture@4
+
+section _glTexParameteri text
+_glTexParameteri:
+    extern _glTexParameteri@12
+
+section _glTexImage2D text
+_glTexImage2D:
+    extern _glTexImage2D@36
+
+section _ExitProcess text
+_ExitProcess:
+    extern _ExitProcess@4
+
 section shadersource text
 %include "graphics.inc"
 shadersource:
-    dd _graphics_glsl
+    dd _graphics_frag
 
 section glcreateshaderprogramv data
 glcreateshaderprogramv:
@@ -165,6 +215,7 @@ height:
     times 2 dd 0
 devmode_end:
 
+%define MANGLED
 %include "music.inc"
 section sound_buffer bss
 sound_buffer:
@@ -334,7 +385,9 @@ _WinMainCRTStartup:
 texture_setup_loop:
 
     ; ((PFNGLACTIVETEXTUREPROC)wglGetProcAddress("glActiveTexture"))(GL_TEXTURE0 + i);
-    push GLTEXTURE0 + ebp
+    mov eax, GL_TEXTURE0 ; eax = GL_TEXTURE0
+    add eax, ebp ; eax = GL_TEXTURE0 + ebp
+    push eax
     call dword [glactivetexture]
 
     ; glBindTexture(GL_TEXTURE_2D, texture);
@@ -392,7 +445,9 @@ texture_setup_loop:
 
     ; Set channel uniform.
     push 0
-    push UNIFORM_LOCATION_ICHANNEL0 + eax
+    mov eax, ebp
+    add eax, UNIFORM_LOCATION_ICHANNEL0
+    push eax
     call dword [gluniform1i]
 
     inc ebp
@@ -419,14 +474,14 @@ main_loop:
     call _waveOutGetPosition@12
 
     ; Set time uniform
-    push dword [time]
+    push dword [sample]
     push UNIFORM_LOCATION_ISAMPLE
     call dword [gluniform1i]
 
     mov ebp, 0
 texture_draw_loop:
     ; Bind correct framebuffer
-    push dword [framebuffer]
+    push dword [framebuffers + ebp]
     push GL_FRAMEBUFFER
     call dword [glbindframebuffer]
 

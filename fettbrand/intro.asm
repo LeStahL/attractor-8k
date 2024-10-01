@@ -221,6 +221,9 @@ section sound_buffer bss
 sound_buffer:
 	resb SU_LENGTH_IN_SAMPLES * SU_SAMPLE_SIZE * SU_CHANNEL_COUNT
 
+section sync_buffer bss
+    resb SU_LENGTH_IN_SAMPLES * SU_SAMPLE_SIZE
+
 section wave_out_handle bss
 wave_out_handle:
 	resd 1

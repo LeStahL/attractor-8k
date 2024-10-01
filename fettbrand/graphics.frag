@@ -249,8 +249,10 @@ void mainImageA( out vec4 fragColor, in vec2 fragCoord ) {
     for(int source_index = 0; source_index < SOURCE_COUNT - 1; ++source_index) {
         float phi = 2. * pi * float(source_index) / float(SOURCE_COUNT);
         xtilde[source_index] = r0 * vec2(cos(phi), sin(phi));
+        ttilde[source_index] = 0.;
     }
     xtilde[SOURCE_COUNT - 1] += .1*vec2(cos(iTime), sin(iTime));
+    ttilde[SOURCE_COUNT - 1] = 0.;
 
     vec2 uv = coord(fragCoord);
     
@@ -395,7 +397,7 @@ void mainImageB( out vec4 fragColor, in vec2 fragCoord )
         texture(iChannel1, uv + ey).x - texture(iChannel1, uv - ey).x
     ) / mix(2.,8.,step(0.,sin(2.*pi*iTime))) / vec2(ex.x, ey.y) - 1.;
     
-    float ca = .8;
+    float ca = .6;
     //vec2 v = mat2(cos(iTime), sin(iTime), -sin(iTime), cos(iTime)) * d; //vec2(d.y, -d.x);
     vec2 v = normalize(vec2(
         mfnoise(uv + iTime * c.xx + 3337., 12., 12.e2, ca),
@@ -416,7 +418,6 @@ void mainImageB( out vec4 fragColor, in vec2 fragCoord )
         texture(iChannel0, fragCoord / iResolution.xy),
         .1
     );
-
 }
 
 void mainImageC( out vec4 fragColor, in vec2 fragCoord )
@@ -442,6 +443,7 @@ void mainImageC( out vec4 fragColor, in vec2 fragCoord )
     // Vignette.
     uvn *=  1. - uvn.yx;
     fragColor *= pow(uvn.x*uvn.y * 15., .2);
+    // fragColor = texture(iChannel0, fragCoord.xy/iResolution.xy);
 }
 
 void main() {

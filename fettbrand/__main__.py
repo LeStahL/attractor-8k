@@ -35,7 +35,7 @@ if __name__ == '__main__':
     parser: ArgumentParser = ArgumentParser()
     parser.add_argument('-t', default=0., type=float, dest='startTime')
     parser.add_argument('-f', action='store_true', dest='freeze')
-    parser.add_argument('-r', dest='resolution')
+    parser.add_argument('-r', default='784x440', dest='resolution')
     parser.add_argument('-m', action='store_true', dest='mute')
     args: Namespace = parser.parse_args()
 
@@ -94,7 +94,7 @@ if __name__ == '__main__':
             message: Message = Message.from_bytes(sysExMagic)
             midiOutput.send(message)
 
-    resolution: tuple[int, int] = 16 * 40, 9 * 40
+    resolution: tuple[int, int] = tuple(map(int, args.resolution.split('x')))
     # resolution: tuple[int, int] = 1920, 1080
     clock: pygame.time.Clock = pygame.time.Clock()
     screen: pygame.Surface = pygame.display.set_mode(resolution, pygame.DOUBLEBUF | pygame.OPENGL)

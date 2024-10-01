@@ -87,7 +87,7 @@ const int SCENE_MFNOISE = 5;
 int iPalette = int(mix(0., 4.9999, iParam.x));
 const int PALETTE_TRIP = 0;
 const int PALETTE_REDGREEN = 1;
-const int PALETTE_MANJORAS_MASK = 2;
+const int PALETTE_SUNSET = 2;
 const int PALETTE_PINK_TURQOISE = 3;
 const int PALETTE_BROWN = 4;
 
@@ -320,6 +320,8 @@ void mainImageA( out vec4 fragColor, in vec2 fragCoord ) {
         t = .5 + .5 * mfnoise(x, 4., 4.e2, iOffset.w);
     }
 
+    // TODO: Szene zeigen mit Pendel!
+
     /* end of other scenes */
     
     t = fract(t);
@@ -346,14 +348,14 @@ void mainImageA( out vec4 fragColor, in vec2 fragCoord ) {
             +t*(vec3(72.59,25.19,52.39)
         ))))));
     }
-    if(iPalette == PALETTE_MANJORAS_MASK) {
-        fragColor.rgb = vec3(-0.03,-0.02,-0.10)
-            +t*(vec3(5.96,1.80,4.44)
-            +t*(vec3(-27.65,-21.72,-35.94)
-            +t*(vec3(130.02,157.25,149.16)
-            +t*(vec3(-315.67,-382.72,-297.86)
-            +t*(vec3(326.81,376.81,277.87)
-            +t*(vec3(-119.44,-131.49,-97.61)
+    if(iPalette == PALETTE_SUNSET) {
+        fragColor.rgb = vec3(-0.04,-0.03,-0.04)
+            +t*(vec3(9.32,6.45,6.57)
+            +t*(vec3(-34.97,-70.37,-46.45)
+            +t*(vec3(78.68,370.56,193.78)
+            +t*(vec3(-111.76,-832.21,-421.64)
+            +t*(vec3(83.54,816.11,429.60)
+            +t*(vec3(-24.70,-290.63,-161.90)
         ))))));
     }
     if(iPalette == PALETTE_PINK_TURQOISE) {

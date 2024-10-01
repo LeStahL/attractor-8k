@@ -7,6 +7,7 @@ layout(location = 1) uniform int iPass;
 layout(location = 2) uniform vec2 iResolution;
 layout(location = 3) uniform sampler2D iChannel0;
 layout(location = 4) uniform sampler2D iChannel1;
+layout(location = 5) uniform vec4 iParam;
 
 const vec3 c = vec3(1,0,-1);
 

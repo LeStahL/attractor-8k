@@ -8,6 +8,7 @@ layout(location = 2) uniform vec2 iResolution;
 layout(location = 3) uniform sampler2D iChannel0;
 layout(location = 4) uniform sampler2D iChannel1;
 layout(location = 5) uniform vec4 iParam;
+layout(location = 6) uniform vec4 iOffset;
 
 const vec3 c = vec3(1,0,-1);
 float iTime = float(iSample) / 44100.;
@@ -65,8 +66,8 @@ float alpha = 0.2;
 float d = 0.3;
 
 //runge kutta params
-float h = 3.e-2;
-float tmax = 3.5;
+float h = log(mix(exp(1.e-1), exp(3.e-2), iParam.z));
+float tmax = mix(0., 32., iParam.y);
 /*
 float h = 1.2e-1;
 float tmax = 32.;
@@ -75,12 +76,15 @@ float tmax = 32.;
 //math params
 float pi = 3.14159;
 
-const int iScene = 2;
+const int iScene = int(mix(0., 5.9999, iParam.w));
 const int SCENE_DOUBLE_SIMPLE = 0;
 const int SCENE_DOUBLE_COMPLEX = 1;
 const int SCENE_SINGLE_MAGNET = 2;
+const int SCENE_FARBRAUSCH_LOGO = 3;
+const int SCENE_RINGS = 4;
+const int SCENE_MFNOISE = 5;
 
-const int iPalette = 3;
+int iPalette = int(mix(0., 4.9999, iParam.x));
 const int PALETTE_TRIP = 0;
 const int PALETTE_REDGREEN = 1;
 const int PALETTE_MANJORAS_MASK = 2;
@@ -223,25 +227,7 @@ vec4 step_rk4(vec4 tp)
 }
 
 vec2 coord(vec2 fragCoord) {
-    return fragCoord.xy / iResolution.xy - .5;
-}
-
-float fbm(vec2 uv)
-{
-    vec2 uv0 = uv;
-    uv = uv * vec2(5., 2.) - vec2(-2., -.25) - 3.1 * iTime * c.yx;
-	float f = 1.,
-        a = .5,
-        c = 2.5;
-	
-    for(int i = 0; i < 5; ++i) {
-        uv.x -= .15 * clamp(1. - pow(uv0.y, 4.), 0., 1.) * lfnoise(c * (uv + float(i) * .612 + iTime));
-        c *= 2.;
-        f += a * lfnoise(uv + float(i) * .415);
-        a /= 2.;
-        uv *= .4 * mat2(4, 3, -3, 4);;
-    }
-    return f / 2.;
+    return (fragCoord.xy - .5 * iResolution.xy) / iResolution.y;
 }
 
 void mainImageA( out vec4 fragColor, in vec2 fragCoord ) {
@@ -251,7 +237,7 @@ void mainImageA( out vec4 fragColor, in vec2 fragCoord ) {
         xtilde[source_index] = r0 * vec2(cos(phi), sin(phi));
         ttilde[source_index] = 0.;
     }
-    xtilde[SOURCE_COUNT - 1] += .1*vec2(cos(iTime), sin(iTime));
+    xtilde[SOURCE_COUNT - 1] = -1. + 2. * iOffset.xy + .1*vec2(cos(iTime), sin(iTime));
     ttilde[SOURCE_COUNT - 1] = 0.;
 
     vec2 uv = coord(fragCoord);
@@ -263,8 +249,10 @@ void mainImageA( out vec4 fragColor, in vec2 fragCoord ) {
     l1 = l1*(1.+sin(iTime));
     l2 = l2*(1.+cos(3.*iTime));
     //*/
-    m1 = 2.+1.*sin(iTime);
-    m2 = 2.+1.*cos(2.*iTime);
+    m1 = exp(mix(log(1.e-2), log(2.), iOffset.z));
+    m1 += m1 * 1.*sin(iTime);
+    m2 = exp(mix(log(1.e-2), log(2.), iOffset.w));
+    m2 += m2 * 1.*cos(2.*iTime);
     
     l1 = 2.+.1*sin(iTime);
     l2 = 1.+.1*cos(3.*iTime);
@@ -310,24 +298,28 @@ void mainImageA( out vec4 fragColor, in vec2 fragCoord ) {
             t = log(2.e-1*abs(t));
         }
     }
+    // TODO: this could be parameters?
+    // int n = int(mix(0., 10., iParam.w));
+    // for(int i=0; i<n; ++i) {
+    //     t = exp(mix(log(1.), log(100.), iOffset.z)) * log(exp(mix(log(1.e-2), log(1.), iOffset.w))*abs(t));
+    // }
     
     /* use these for other scenes */
     
     vec2 x = (fragCoord - .5 * iResolution.xy) / iResolution.y; 
     
-    //t = (.5+.5*sin(length(x)* 22. * pi - 1. * iTime)) / (1.+5.*length(x));
-    
-    //t = .5 + .5 * mfnoise(x, 4., 4.e2, .85);
-    
-    /*
-    float p = pi/6.;
-    vec2 y = x - .04 * c.yx;
-    float d = dfarbrausch(6.*mat2(cos(p), -sin(p), sin(p), cos(p))*y)- .02;
-    t = .1 * pow(length(x), 2.) + .5*sm(d);
-    //*/
-    
-    //t = .5*length(clamp(1.5 * pow(clamp(pow(fbm(uv), 1. + 4. * clamp(uv.y * uv.y, 0., 1.)) * 1.5, 0., 1.) * c.xxx, vec3(1, 3, 6)), 0., 1.)) / sqrt(3.);
-    
+    if(iScene == SCENE_FARBRAUSCH_LOGO) {
+        float p = pi/6.;
+        vec2 y = x - .04 * c.yx;
+        float d = dfarbrausch(6.*mat2(cos(p), -sin(p), sin(p), cos(p))*y)- .02;
+        t = .1 * pow(length(x), 2.) + .5*sm(d);
+    }
+    else if(iScene == SCENE_RINGS) {
+        t = (.5+.5*sin(length(x)* 22. * pi - 1. * iTime)) / (1.+5.*length(x));
+    } else if(iScene == SCENE_MFNOISE) {
+        t = .5 + .5 * mfnoise(x, 4., 4.e2, iOffset.w);
+    }
+
     /* end of other scenes */
     
     t = fract(t);

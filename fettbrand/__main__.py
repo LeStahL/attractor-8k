@@ -27,6 +27,7 @@ class UniformLocation(IntEnum):
     iChannel0 = 3
     iChannel1 = 4
     iParam = 5
+    iOffset = 6
 
 
 if __name__ == '__main__':
@@ -139,7 +140,7 @@ if __name__ == '__main__':
     if args.freeze:
         track.pause()
 
-    parameters: list[float] = [0.] * 4
+    parameters: list[float] = [0.] * 8
 
     while running:
         glUniform1i(UniformLocation.iSample.value, int(track.curr_pos * 44100))
@@ -175,10 +176,11 @@ if __name__ == '__main__':
         if hasNanoKontrol:
             for message in midiInput.iter_pending():
                 if message.type == 'control_change':
-                    if message.control < 4:
+                    if message.control < 8:
                         parameters[message.control] = message.value / 0x7F
-                        glUniform4f(UniformLocation.iParam.value, *parameters)
-        
+                        glUniform4f(UniformLocation.iParam.value, *parameters[:4])
+                        glUniform4f(UniformLocation.iOffset.value, *parameters[4:])
+
         clock.tick(60.)
 
     pygame.quit()

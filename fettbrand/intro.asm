@@ -7,6 +7,7 @@
 %define UNIFORM_LOCATION_ICHANNEL0 3
 %define UNIFORM_LOCATION_ICHANNEL1 4
 %define UNIFORM_LOCATION_IPARAM 5
+%define UNIFORM_LOCATION_IOFFSET 6
 
 %define CDS_FULLSCREEN 0x4
 %define PFD_DRAW_TO_WINDOW 0x4
@@ -373,9 +374,15 @@ _WinMainCRTStartup:
     push shadersource
     push 1
     push GL_FRAGMENT_SHADER
-    call glcreateshaderprogramv
+    call dword [glcreateshaderprogramv]
     push eax
     call dword [gluseprogram]
+
+    ; Set resolution uniform
+    push WIDTH
+    push HEIGHT
+    push UNIFORM_LOCATION_IRESOLUTION
+    call dword [gluniform2f]
 
     ; Generate textures
     push textures
@@ -486,6 +493,15 @@ main_loop:
     push UNIFORM_LOCATION_ISAMPLE
     call dword [gluniform1i]
 
+    ; Set parameter uniforms
+    times 4 push __float32__(0.5)
+    push UNIFORM_LOCATION_IPARAM
+    call dword [gluniform4f]
+
+    times 4 push __float32__(0.5)
+    push UNIFORM_LOCATION_IOFFSET
+    call dword [gluniform4f]
+
     mov ebp, 0
 texture_draw_loop:
     ; Bind correct framebuffer
@@ -495,6 +511,7 @@ texture_draw_loop:
 
     ; Set pass uniform
     push ebp
+    push UNIFORM_LOCATION_IPASS
     call dword [gluniform1i]
 
     ; glRecti(-1, -1, 1, 1);

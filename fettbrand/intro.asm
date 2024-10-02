@@ -225,13 +225,13 @@ devmode_end:
 %include "music.inc"
 section sound_buffer bss
 sound_buffer:
-	resb SU_LENGTH_IN_SAMPLES * SU_SAMPLE_SIZE * SU_CHANNEL_COUNT
+	resb SU_BUFFER_LENGTH * SU_SAMPLE_SIZE
 
 %define SYNC_DELAY 0
-section syncBuf bss
-    global syncBuf
-syncBuf:
-    resb (SYNC_DELAY >> 8) * SU_NUMSYNCS + SU_SYNCBUFFER_LENGTH
+section _syncBuf bss
+    global _syncBuf
+_syncBuf:
+    resb SU_SYNCBUFFER_LENGTH * SU_SAMPLE_SIZE
 
 section wave_out_handle bss
 wave_out_handle:
@@ -279,8 +279,6 @@ section hdc bss
 hdc:
     resd 1
 
-%include "parameters.inc"
-
 section entry text
     global _WinMainCRTStartup
 _WinMainCRTStartup:
@@ -297,10 +295,10 @@ _WinMainCRTStartup:
 	times 2 push 0
 	call _CreateThread@24
 
-    ; Enter fullscreen mode
-    push CDS_FULLSCREEN
-    push devmode
-    call _ChangeDisplaySettingsA@8
+    ; ; Enter fullscreen mode
+    ; push CDS_FULLSCREEN
+    ; push devmode
+    ; call _ChangeDisplaySettingsA@8
 
     ; Hide the cursor
     push 0
@@ -384,12 +382,6 @@ _WinMainCRTStartup:
     push eax
     call dword [gluseprogram]
 
-    ; Set resolution uniform
-    push WIDTH
-    push HEIGHT
-    push UNIFORM_LOCATION_IRESOLUTION
-    call dword [gluniform2f]
-
     ; Generate textures
     push textures
     push 2
@@ -411,7 +403,7 @@ texture_setup_loop:
     call dword [glactivetexture]
 
     ; glBindTexture(GL_TEXTURE_2D, texture);
-    push dword [textures + ebp]
+    push dword [textures + 4 * ebp]
     push GL_TEXTURE_2D
     call _glBindTexture@8
 
@@ -452,21 +444,21 @@ texture_setup_loop:
     call _glTexImage2D@36
 
     ; ((PFNGLBINDFRAMEBUFFERPROC)wglGetProcAddress("glBindFramebuffer"))(GL_FRAMEBUFFER, framebuffers[i]);
-    push dword [framebuffers + ebp]
+    push dword [framebuffers + 4 * ebp]
     push GL_FRAMEBUFFER
     call dword [glbindframebuffer]
 
     ; ((PFNGLFRAMEBUFFERTEXTURE2DPROC)wglGetProcAddress("glFramebufferTexture2D"))(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, textures[i], 0);
     push 0
-    push dword [textures + ebp]
+    push dword [textures + 4 * ebp]
     push GL_TEXTURE_2D
     push GL_COLOR_ATTACHMENT0
     push GL_FRAMEBUFFER
     call dword [glframebuffertexture2d]
 
     ; Set channel uniform.
-    push 0
     mov eax, ebp
+    push eax
     add eax, UNIFORM_LOCATION_ICHANNEL0
     push eax
     call dword [gluniform1i]
@@ -474,6 +466,12 @@ texture_setup_loop:
     inc ebp
     cmp ebp, 2
     jl texture_setup_loop
+
+    ; Set resolution uniform
+    push HEIGHT
+    push WIDTH
+    push UNIFORM_LOCATION_IRESOLUTION
+    call dword [gluniform2f]
 
     ; Play the track
     times 3 push 0
@@ -504,28 +502,31 @@ main_loop:
     mov ebp, dword [sample]
     add ebp, SYNC_DELAY
     shr ebp, 8
-    imul ebp, SU_NUMSYNCS
-    lea ebp, dword [syncBuf + ebp]
+    mov eax, SU_NUMSYNCS
+    mul ebp
+    lea ebp, dword [_syncBuf + 4 * eax]
 
     push dword [ebp]
     push UNIFORM_LOCATION_IKICKSCALE
     call dword [gluniform1i]
     add ebp, 4 ; Consumed one sync value
 
-    ; ("glUniform4fv"))(0, 8, &syncBuf[((MMTime.u.sample + SYNC_DELAY) >> 8) * SU_NUMSYNCS]);
+    ; ("glUniform4fv"))(0, 8, &_syncBuf[((MMTime.u.sample + SYNC_DELAY) >> 8) * SU_NUMSYNCS]);
     push ebp
+    push 4
     push UNIFORM_LOCATION_IPARAM
     call dword [gluniform4fv]
     add ebp, 16 ; Consumed 4 sync values
 
     push ebp
+    push 4
     push UNIFORM_LOCATION_IOFFSET
     call dword [gluniform4fv]
 
     mov ebp, 0
 texture_draw_loop:
     ; Bind correct framebuffer
-    push dword [framebuffers + ebp]
+    push dword [framebuffers + 4 * ebp]
     push GL_FRAMEBUFFER
     call dword [glbindframebuffer]
 
@@ -543,13 +544,13 @@ texture_draw_loop:
     cmp ebp, 3
     jl texture_draw_loop
 
-    push byte PM_REMOVE
-    times 4 push byte 0
-    call _PeekMessageA@20
-
     ; SwapBuffers(hDC);
     push dword [hdc]
     call _SwapBuffers@4
+
+    push byte PM_REMOVE
+    times 4 push byte 0
+    call _PeekMessageA@20
     
     ; Stall until escape.
     push VK_ESCAPE

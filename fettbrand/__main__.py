@@ -183,8 +183,8 @@ if __name__ == '__main__':
                 if message.type == 'control_change':
                     if message.control < 8:
                         tracker_value: int = message.value + 2
-                        resulting_float: float = mix(-1., 1., tracker_value / 0x7F)
-                        shader_param: float = (round(.5 * (resulting_float + 1.) * 255.) - 2.) / 127.
+                        resulting_float: float = mix(-1., 1., tracker_value / 0xFF)
+                        shader_param: float = (round(.5 * (resulting_float + 1.) * 0xFF) - 2.) / 0x7F
                         print('Parameter', message.control, '@', tracker_value, resulting_float, shader_param)
                         # (round(.5 * (iParamUnscaled + 1.) * 255.) - 2.) / 127.
                         parameters[message.control] = resulting_float

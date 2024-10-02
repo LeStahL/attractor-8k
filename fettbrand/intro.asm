@@ -143,6 +143,10 @@ section _su_load_gmdls text
 _su_load_gmdls:
     extern _su_load_gmdls@0
 
+section _glDrawBuffer text
+_glDrawBuffer:
+    extern _glDrawBuffer@4
+
 section shadersource text
 %include "graphics.inc"
 shadersource:
@@ -392,6 +396,10 @@ _WinMainCRTStartup:
     push framebuffers
     push 2
     call dword [glgenframebuffers]
+
+    ; glDrawBuffer(GL_COLOR_ATTACHMENT0);
+    push GL_COLOR_ATTACHMENT0
+    call _glDrawBuffer@4
 
     ; Texture setup loop
     mov ebp, 0

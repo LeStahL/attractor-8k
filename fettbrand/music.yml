@@ -43,26 +43,33 @@ score:
           order: [0]
           patterns: [[2, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 5, 1, 1, 1, 1, 1, 1, 1, 6]]
         - numvoices: 1
-          order: []
-          patterns: []
+          effect: true
+          order: [0]
+          patterns: [[41]]
         - numvoices: 1
-          order: []
-          patterns: []
+          effect: true
+          order: [0]
+          patterns: [[73]]
         - numvoices: 1
-          order: []
-          patterns: []
+          effect: true
+          order: [0]
+          patterns: [[3]]
         - numvoices: 1
-          order: []
-          patterns: []
+          effect: true
+          order: [0]
+          patterns: [[73]]
         - numvoices: 1
-          order: []
-          patterns: []
+          effect: true
+          order: [0]
+          patterns: [[73]]
         - numvoices: 1
-          order: []
-          patterns: []
+          effect: true
+          order: [0]
+          patterns: [[73]]
         - numvoices: 1
-          order: []
-          patterns: []
+          effect: true
+          order: [0]
+          patterns: [[73]]
     rowsperpattern: 64
     length: 25
 patch:

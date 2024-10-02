@@ -40,6 +40,7 @@
 %define GL_TEXTURE_2D 0x0DE1
 %define GL_NEAREST 0x2600
 %define GL_REPEAT 0x2901
+%define GL_MIRRORED_REPEAT 0x8370
 %define GL_LINEAR 0x2601
 %define GL_FLOAT 0x1406
 %define GL_RGBA32F 0x8814
@@ -420,13 +421,13 @@ texture_setup_loop:
     call _glTexParameteri@12
 
 	; glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-    push GL_REPEAT
+    push GL_MIRRORED_REPEAT
     push GL_TEXTURE_WRAP_S
     push GL_TEXTURE_2D
     call _glTexParameteri@12
     
 	; glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-    push GL_REPEAT
+    push GL_MIRRORED_REPEAT
     push GL_TEXTURE_WRAP_T
     push GL_TEXTURE_2D
     call _glTexParameteri@12

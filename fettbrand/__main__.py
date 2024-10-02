@@ -103,7 +103,9 @@ if __name__ == '__main__':
     clock: pygame.time.Clock = pygame.time.Clock()
     screen: pygame.Surface = pygame.display.set_mode(resolution, pygame.DOUBLEBUF | pygame.OPENGL)
 
-    framebuffers: list[int] = glGenFramebuffers(2)
+    framebuffers: list[int] = list(glGenFramebuffers(2))
+    framebuffers.append(0)
+    print(framebuffers)
     textures: list[int] = glGenTextures(2)
 
     shader: int = glCreateShader(GL_FRAGMENT_SHADER)
@@ -127,6 +129,8 @@ if __name__ == '__main__':
         glBindTexture(GL_TEXTURE_2D, textures[index])
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR)
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR)
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT)
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT)
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA32F, *resolution, 0, GL_RGBA, GL_FLOAT, None)
         glBindFramebuffer(GL_FRAMEBUFFER, framebuffers[index])
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, textures[index], 0)
@@ -149,14 +153,10 @@ if __name__ == '__main__':
         glUniform1i(UniformLocation.iSample.value, int(track.curr_pos * 44100))
         ks: float = 8.*pow(sin(track.curr_pos * 2. * pi), 4.)
         glUniform1f(UniformLocation.iKickSync.value, ks)
-        for index in range(2):
+        for index in range(3):
             glBindFramebuffer(GL_FRAMEBUFFER, framebuffers[index])
             glUniform1i(UniformLocation.iPass.value, index)
             glRecti(-1,-1,1,1)
-
-        glBindFramebuffer(GL_FRAMEBUFFER, 0)
-        glUniform1i(UniformLocation.iPass.value, 2)
-        glRecti(-1,-1,1,1)
 
         pygame.display.flip()
 

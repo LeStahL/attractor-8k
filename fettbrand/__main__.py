@@ -182,9 +182,12 @@ if __name__ == '__main__':
             for message in midiInput.iter_pending():
                 if message.type == 'control_change':
                     if message.control < 8:
-                        print('Parameter', message.control, '@', message.value + 2, mix(-1., 1., message.value / 0x7F), (round(.5 * (mix(-1., 1., message.value / 0x7F) + 1.) * 255.) + 2.) / 127.)
-                        # (round(.5 * (iParamUnscaled + 1.) * 255.) + 2.) / 127.
-                        parameters[message.control] = mix(-1., 1., message.value / 0x7F)
+                        tracker_value: int = message.value + 2
+                        resulting_float: float = mix(-1., 1., tracker_value / 0x7F)
+                        shader_param: float = (round(.5 * (resulting_float + 1.) * 255.) - 2.) / 127.
+                        print('Parameter', message.control, '@', tracker_value, resulting_float, shader_param)
+                        # (round(.5 * (iParamUnscaled + 1.) * 255.) - 2.) / 127.
+                        parameters[message.control] = resulting_float
                         glUniform4f(UniformLocation.iParam.value, *parameters[:4])
                         glUniform4f(UniformLocation.iOffset.value, *parameters[4:])
 

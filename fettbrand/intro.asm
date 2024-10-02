@@ -405,8 +405,8 @@ texture_setup_loop:
     call dword [glactivetexture]
 
     ; glBindTexture(GL_TEXTURE_2D, texture);
-    push GL_TEXTURE_2D
     push dword [textures + ebp]
+    push GL_TEXTURE_2D
     call _glBindTexture@8
 
 	; glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);

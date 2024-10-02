@@ -7,9 +7,13 @@ layout(location = 1) uniform int iPass;
 layout(location = 2) uniform vec2 iResolution;
 layout(location = 3) uniform sampler2D iChannel0;
 layout(location = 4) uniform sampler2D iChannel1;
-layout(location = 5) uniform vec4 iParam;
-layout(location = 6) uniform vec4 iOffset;
-layout(location = 7) uniform float iKickScale;
+layout(location = 5) uniform vec4 iParamUnscaled;
+layout(location = 6) uniform vec4 iOffsetUnscaled;
+layout(location = 7) uniform float iKickScaleUnscaled;
+
+vec4 iParam = (round(.5 * (iParamUnscaled + 1.) * 255.) + 2.) / 127.;
+vec4 iOffset = (round(.5 * (iOffsetUnscaled + 1.) * 255.) + 2.) / 127.;
+float iKickScale = (round(.5 * (iKickScaleUnscaled + 1.) * 255.) + 2.) / 127.;
 
 const vec3 c = vec3(1,0,-1);
 float iTime = float(iSample) / 44100.;

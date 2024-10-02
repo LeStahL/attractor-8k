@@ -3,9 +3,15 @@ from importlib.resources import files
 from subprocess import run, CompletedProcess
 import fettbrand
 from pathlib import Path
-
+from jinja2 import Environment, FileSystemLoader, select_autoescape, Template
+from rtoml import loads
 
 if __name__ == '__main__':
+    # Generate build folder if not there
+    buildFolder: Path = (files(fettbrand) / '__init__.py').parent.parent / 'build'
+    if not buildFolder.exists():
+        buildFolder.mkdir()
+
     parser: ArgumentParser = ArgumentParser()
     parser.add_argument('-t', dest='target', choices=['debug', 'release', 'video'])
     parser.add_argument('-s', dest='sointuCompile')
@@ -13,12 +19,27 @@ if __name__ == '__main__':
     parser.add_argument('-n', default='nasm', dest='nasm')
     parser.add_argument('-c', dest='crinkler')
     parser.add_argument('-f', dest='ffmpeg')
+    parser.add_argument('-p', default=str(files(fettbrand) / 'parameters.toml'), dest='parametersFile')
     args: Namespace = parser.parse_args()
 
-    # Generate build folder if not there
-    buildFolder: Path = (files(fettbrand) / '__init__.py').parent.parent / 'build'
-    if not buildFolder.exists():
-        buildFolder.mkdir()
+    # Generate parameters assembly
+    environment: Environment = Environment(
+        loader=FileSystemLoader(
+            (files(fettbrand) / '__init__.py').parent,
+        ),
+        autoescape=select_autoescape(),
+        keep_trailing_newline=True,
+    )
+    parametersASMTemplate: Template = environment.get_template('parameters.asm.j2')
+    (buildFolder / 'parameters.inc').write_text(parametersASMTemplate.render(
+        parameterSets=list(map(
+            lambda parameterSet: ', '.join(map(
+                lambda parameter: '__float32__({:.6f})'.format(parameter),
+                parameterSet,
+            )),
+            loads(Path(args.parametersFile).read_text())['parameters'],
+        )),
+    ))
 
     # Generate track assembly
     result: CompletedProcess = run([

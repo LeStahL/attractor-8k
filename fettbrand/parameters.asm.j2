@@ -1,0 +1,7 @@
+; This file is generated. You should not edit it by hand. 
+section parameters data
+parameters:
+{%- for parameterSet in parameterSets %}
+    dd {{ parameterSet }} ; Parameter set #{{ loop.index }}
+{%- endfor %}
+parameters_end:

@@ -103,6 +103,19 @@ patch:
         - type: out
           id: 23
           parameters: {gain: 108, stereo: 1}
+        - id: 266
+          parameters: {}
+        - id: 267
+          parameters: {}
+        - type: envelope
+          id: 268
+          parameters: {attack: 64, decay: 0, gain: 64, release: 64, stereo: 0, sustain: 0}
+        - type: sync
+          id: 269
+          parameters: {}
+        - type: pop
+          id: 270
+          parameters: {stereo: 0}
     - name: 02 Rumble
       numvoices: 1
       units:

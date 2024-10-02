@@ -171,7 +171,7 @@ if __name__ == '__main__':
                         'parameters': [],
                     }
                     tomlObject['parameters'].append(parameters)
-                    parameterFile.write_text(dumps(tomlObject))
+                    parameterFile.write_text(dumps(tomlObject, pretty=True))
 
         if hasNanoKontrol:
             for message in midiInput.iter_pending():

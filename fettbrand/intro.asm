@@ -226,7 +226,9 @@ section sound_buffer bss
 sound_buffer:
 	resb SU_LENGTH_IN_SAMPLES * SU_SAMPLE_SIZE * SU_CHANNEL_COUNT
 
-section sync_buffer bss
+section syncBuf bss
+    global syncBuf
+syncBuf:
     resb SU_LENGTH_IN_SAMPLES * SU_SAMPLE_SIZE
 
 section wave_out_handle bss
@@ -274,6 +276,8 @@ framebuffers:
 section hdc bss
 hdc:
     resd 1
+
+%include "parameters.inc"
 
 section entry text
     global _WinMainCRTStartup
@@ -493,7 +497,10 @@ main_loop:
     push UNIFORM_LOCATION_ISAMPLE
     call dword [gluniform1i]
 
+    ; ("glUniform4fv"))(0, 8, &syncBuf[((MMTime.u.sample + SYNC_DELAY) >> 8) * SU_NUMSYNCS]);
+
     ; Set parameter uniforms
+    
     times 4 push __float32__(0.5)
     push UNIFORM_LOCATION_IPARAM
     call dword [gluniform4f]

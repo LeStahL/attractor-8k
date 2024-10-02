@@ -36,8 +36,33 @@ score:
           order: [-1, -1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, 0, 0, 1, -1, -1, -1]
           patterns: [[72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0]]
         - numvoices: 1
-          order: [-1, -1, -1, -1, -1, -1, -1, -1, 0, -1, 0, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1]
-          patterns: [[36, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]
+          order: [1, -1, -1, -1, -1, -1, -1, -1, 0, -1, 0, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1]
+          patterns: [[36, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1]]
+        - numvoices: 1
+          effect: true
+          order: [0]
+          patterns: [[2, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 5, 1, 1, 1, 1, 1, 1, 1, 6]]
+        - numvoices: 1
+          order: []
+          patterns: []
+        - numvoices: 1
+          order: []
+          patterns: []
+        - numvoices: 1
+          order: []
+          patterns: []
+        - numvoices: 1
+          order: []
+          patterns: []
+        - numvoices: 1
+          order: []
+          patterns: []
+        - numvoices: 1
+          order: []
+          patterns: []
+        - numvoices: 1
+          order: []
+          patterns: []
     rowsperpattern: 64
     length: 25
 patch:
@@ -416,3 +441,98 @@ patch:
         - type: send
           id: 263
           parameters: {amount: 91, port: 0, sendpop: 1, stereo: 1, target: 261, unit: 0, voice: 0}
+    - name: Palette
+      numvoices: 1
+      units:
+        - type: loadnote
+          parameters: {stereo: 0}
+        - type: sync
+          id: 319
+          parameters: {}
+        - type: pop
+          id: 320
+          parameters: {stereo: 0}
+    - name: Duration
+      numvoices: 1
+      units:
+        - type: loadnote
+          id: 321
+          parameters: {stereo: 0}
+        - type: sync
+          id: 322
+          parameters: {}
+        - type: pop
+          id: 323
+          parameters: {stereo: 0}
+    - name: Precision
+      numvoices: 1
+      units:
+        - type: loadnote
+          id: 324
+          parameters: {stereo: 0}
+        - type: sync
+          id: 325
+          parameters: {}
+        - type: pop
+          id: 326
+          parameters: {stereo: 0}
+    - name: Scene
+      numvoices: 1
+      units:
+        - type: loadnote
+          id: 327
+          parameters: {stereo: 0}
+        - type: sync
+          id: 328
+          parameters: {}
+        - type: pop
+          id: 329
+          parameters: {stereo: 0}
+    - name: Offset.x
+      numvoices: 1
+      units:
+        - type: loadnote
+          id: 330
+          parameters: {stereo: 0}
+        - type: sync
+          id: 331
+          parameters: {}
+        - type: pop
+          id: 332
+          parameters: {stereo: 0}
+    - name: Offset.y
+      numvoices: 1
+      units:
+        - type: loadnote
+          id: 333
+          parameters: {stereo: 0}
+        - type: sync
+          id: 334
+          parameters: {}
+        - type: pop
+          id: 335
+          parameters: {stereo: 0}
+    - name: ParamOffset.x
+      numvoices: 1
+      units:
+        - type: loadnote
+          id: 336
+          parameters: {stereo: 0}
+        - type: sync
+          id: 337
+          parameters: {}
+        - type: pop
+          id: 338
+          parameters: {stereo: 0}
+    - name: ParamOffset.y
+      numvoices: 1
+      units:
+        - type: loadnote
+          id: 339
+          parameters: {stereo: 0}
+        - type: sync
+          id: 340
+          parameters: {}
+        - type: pop
+          id: 341
+          parameters: {stereo: 0}

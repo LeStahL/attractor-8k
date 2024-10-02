@@ -18,6 +18,8 @@ from mido import (
 )
 from pathlib import Path
 from rtoml import loads, dumps
+from math import pi
+from glm import sin, smoothstep, fract, pow
 
 
 class UniformLocation(IntEnum):
@@ -28,6 +30,7 @@ class UniformLocation(IntEnum):
     iChannel1 = 4
     iParam = 5
     iOffset = 6
+    iKickSync = 7
 
 
 if __name__ == '__main__':
@@ -144,6 +147,8 @@ if __name__ == '__main__':
 
     while running:
         glUniform1i(UniformLocation.iSample.value, int(track.curr_pos * 44100))
+        ks: float = 8.*pow(sin(track.curr_pos * 2. * pi), 4.)
+        glUniform1f(UniformLocation.iKickSync.value, ks)
         for index in range(2):
             glBindFramebuffer(GL_FRAMEBUFFER, framebuffers[index])
             glUniform1i(UniformLocation.iPass.value, index)

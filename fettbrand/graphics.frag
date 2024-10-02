@@ -9,6 +9,7 @@ layout(location = 3) uniform sampler2D iChannel0;
 layout(location = 4) uniform sampler2D iChannel1;
 layout(location = 5) uniform vec4 iParam;
 layout(location = 6) uniform vec4 iOffset;
+layout(location = 7) uniform float iKickScale;
 
 const vec3 c = vec3(1,0,-1);
 float iTime = float(iSample) / 44100.;
@@ -400,7 +401,7 @@ void mainImageB( out vec4 fragColor, in vec2 fragCoord )
     vec2 d = 2. * vec2(
         texture(iChannel1, uv + ex).x - texture(iChannel1, uv - ex).x,
         texture(iChannel1, uv + ey).x - texture(iChannel1, uv - ey).x
-    ) / mix(2.,8.,step(0.,sin(2.*pi*iTime))) / vec2(ex.x, ey.y) - 1.;
+    ) / mix(2.,8.,step(0.,sin(2.*pi*iTime))) / vec2(ex.x, ey.y) - 1. + .3 * iKickScale;
     
     float ca = .6;
     //vec2 v = mat2(cos(iTime), sin(iTime), -sin(iTime), cos(iTime)) * d; //vec2(d.y, -d.x);
@@ -413,7 +414,7 @@ void mainImageB( out vec4 fragColor, in vec2 fragCoord )
         mfnoise(uv + iTime * c.xx + 1337., 12., 12.e2, ca)
     );
     
-    float speed = .9;
+    float speed = .9 + .3 * iKickScale;
     float fade = 0.01;
     fragColor = (1. - fade) * texture(iChannel1, uv - (v + off) / iResolution.xy * speed) ;
     fragColor -= .03* (2. * hash12(fragCoord) - 1.);

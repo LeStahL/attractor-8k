@@ -439,6 +439,95 @@ files = [
 ]
 
 [[package]]
+name = "pyglm"
+version = "2.7.2"
+description = "OpenGL Mathematics library for Python"
+optional = false
+python-versions = "*"
+files = [
+    {file = "PyGLM-2.7.2-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:8bb24e75770a37783a147a4d5f0fba4af1ff4694fbceef3dbaa4283827701d23"},
+    {file = "PyGLM-2.7.2-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:4764409849cb88c78f58bad0427d089c32083dda1740095cba9088e62cc30880"},
+    {file = "PyGLM-2.7.2-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:ad8fb3ae32bc777aa0cddaae0956fdaa77398eef030da5d89e4646e7c46056de"},
+    {file = "PyGLM-2.7.2-cp310-cp310-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:be454b5b1782a718beec4475a548f8524ed162b896d9348a2c3698f964d57fbc"},
+    {file = "PyGLM-2.7.2-cp310-cp310-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:4bb78cdbc8736e6e036dfe901f55ba1bfef47842a47134cc6ec28c65b4cc2cfb"},
+    {file = "PyGLM-2.7.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:975eec0ef89e8a7a42c6e6337102f9335040d483046cea5efca22025e4d632d7"},
+    {file = "PyGLM-2.7.2-cp310-cp310-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:fbd9e91dbfdc40119c6d1be4992b7a8d03beb4c7b875c847f322c602dcc8877f"},
+    {file = "PyGLM-2.7.2-cp310-cp310-manylinux_2_27_s390x.manylinux_2_28_s390x.whl", hash = "sha256:e801561c8c12bf7c27a710c80fba1de1bbad69ccde5695a2a6cfe3fae18ebb22"},
+    {file = "PyGLM-2.7.2-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:f9b365f3c427460625538c70f7f9b568149e2bc881ccf27cc89b9381b6c6837e"},
+    {file = "PyGLM-2.7.2-cp310-cp310-musllinux_1_1_aarch64.whl", hash = "sha256:3c9f1771c8f0174361375c7b6d032095fd91e4e6d7b190117412984dd29f363c"},
+    {file = "PyGLM-2.7.2-cp310-cp310-musllinux_1_1_i686.whl", hash = "sha256:90eec5c8960b93830bbf2fbb93186c1a94aca03fbc71a0d5abd6c980042d1711"},
+    {file = "PyGLM-2.7.2-cp310-cp310-musllinux_1_1_s390x.whl", hash = "sha256:3b01c09999976d1415fc96277750f0cced9be8c18fbbd578fd567508ce615272"},
+    {file = "PyGLM-2.7.2-cp310-cp310-musllinux_1_1_x86_64.whl", hash = "sha256:7ab6fef17eab9c566ac81ace1242dc2a68ebc06a6235e755e49c1d8bc486a16a"},
+    {file = "PyGLM-2.7.2-cp310-cp310-win32.whl", hash = "sha256:2b2818f81d3614154a622465bb9b46fae925287b28c607189f3c8716c8be3de0"},
+    {file = "PyGLM-2.7.2-cp310-cp310-win_amd64.whl", hash = "sha256:82b49ff303f17300f5032842ad917e4e300f30ab8fecf5307bd4a937cea9267e"},
+    {file = "PyGLM-2.7.2-cp310-cp310-win_arm64.whl", hash = "sha256:1595b07a0a8809c9bbf57ee5c43b0ca7ba6dea6346fdf7e39b2b6bce06644301"},
+    {file = "PyGLM-2.7.2-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:2f739c81191e7ee4e8a84425d4ef14ae37fe895de6ce68691a4ef431567e3ef8"},
+    {file = "PyGLM-2.7.2-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:5e4e754fd8f39c97bd0b1ee8a70726cc0b50bcd65468e7d6dd4b99978dabef75"},
+    {file = "PyGLM-2.7.2-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:c2fd2fc077ca9aecc8884635d786bb401ead80de928155fe644026ceb35eacf5"},
+    {file = "PyGLM-2.7.2-cp311-cp311-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:06e6a9d1e73af37a2b57673b2cec1fa3993933e320ac6e574eea024c78398c00"},
+    {file = "PyGLM-2.7.2-cp311-cp311-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:7f241838c2cbfc5cf92bafe72499caa8397f2cafca5971ab1e6e8e2786dcc673"},
+    {file = "PyGLM-2.7.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:9342297296bdf1c6c75aecca55c8ec4722b58c3d4d2fd1230166f141c6adde74"},
+    {file = "PyGLM-2.7.2-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:7f6c25474bc7cfa0fc539834b95ba56ca23072a54be8ef78d3df2cb0f028fe26"},
+    {file = "PyGLM-2.7.2-cp311-cp311-manylinux_2_27_s390x.manylinux_2_28_s390x.whl", hash = "sha256:31ab8e83cc2a48d8ba1c5b6e40ab4bbfc3ed648fceb4295ef630ebdeb1c36039"},
+    {file = "PyGLM-2.7.2-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a4feb3cc7c8c4e7d1246457ec99b5801a827bc263cc6b96db04ff58c0ce7fcab"},
+    {file = "PyGLM-2.7.2-cp311-cp311-musllinux_1_1_aarch64.whl", hash = "sha256:5a12d2d0bf62f12869e1397274fa610772e1985120a6280f55b86404eaee80b8"},
+    {file = "PyGLM-2.7.2-cp311-cp311-musllinux_1_1_i686.whl", hash = "sha256:fb7413edb23fd946b144013be44907335d8be1b3d7fcdb8206c7a5d292151f21"},
+    {file = "PyGLM-2.7.2-cp311-cp311-musllinux_1_1_s390x.whl", hash = "sha256:f75c6048e5b55611f4b3a9af1741448dcd0e8bc4d15f17993f22d58cf881c462"},
+    {file = "PyGLM-2.7.2-cp311-cp311-musllinux_1_1_x86_64.whl", hash = "sha256:0b059d5edf0f320d40f122c569bf44e79291f31f875a7ebe69de93f3f177f0e8"},
+    {file = "PyGLM-2.7.2-cp311-cp311-win32.whl", hash = "sha256:1f3c96faa2bbb6cc16b25c7b2fb941542e64768c2393f3244ed94e2dddf391da"},
+    {file = "PyGLM-2.7.2-cp311-cp311-win_amd64.whl", hash = "sha256:7eee8c7d56f7f75365848067f24c8578167f812877d0e37973e2075565ef1bcd"},
+    {file = "PyGLM-2.7.2-cp311-cp311-win_arm64.whl", hash = "sha256:124f94fc1e2b81a78c86813bfa667408a6cf6f973e12601125cc4bc7bd0abba8"},
+    {file = "PyGLM-2.7.2-cp312-cp312-macosx_10_9_x86_64.whl", hash = "sha256:f6566f32eb2e055e4384dcb938e80c2d4e933b9149cc98a0beac20b7527c423c"},
+    {file = "PyGLM-2.7.2-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:afae3f389b7052955f1d64d14098c0cf259537d2a366bbd9b3a3604fb78cae1a"},
+    {file = "PyGLM-2.7.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:4882a69b78bca8152b0d7a03e369cea72d70e117b9b687f640e285d69ccc0007"},
+    {file = "PyGLM-2.7.2-cp312-cp312-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:2b00f2726f49f1377030ef4f08cc23033ce2f5433a1e997467478cf562f01d04"},
+    {file = "PyGLM-2.7.2-cp312-cp312-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:90eee4aff334923408865d6e2c818c86cbca2beee1f13579d7894c6a70b8870c"},
+    {file = "PyGLM-2.7.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:2cf2dbf7b10e781704fa71c79efed9a51240e81eea125dd25cfc375d55a6af10"},
+    {file = "PyGLM-2.7.2-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:231fab25223952af95d4559a7995ddb8a2e25729ede518e18967f6134168f6e7"},
+    {file = "PyGLM-2.7.2-cp312-cp312-manylinux_2_27_s390x.manylinux_2_28_s390x.whl", hash = "sha256:2bc164b1d00a254b6ace8ec3f8e32b690f4762ebd5fb069eff710eb303c16912"},
+    {file = "PyGLM-2.7.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:74f6ad3f4723a11cacce43caa09781e1dc3f40e20e03d5433a93fa095ce2be46"},
+    {file = "PyGLM-2.7.2-cp312-cp312-musllinux_1_1_aarch64.whl", hash = "sha256:67a6e3fe523cdbbe3cbbf1320b19ea4e53292369c552382f86c4c5de09f2bbb7"},
+    {file = "PyGLM-2.7.2-cp312-cp312-musllinux_1_1_i686.whl", hash = "sha256:88de3d9f942bb0e2286e8435545d2bc95c42c2df943aef788075d040707c4fac"},
+    {file = "PyGLM-2.7.2-cp312-cp312-musllinux_1_1_s390x.whl", hash = "sha256:6dffb2e46437975fce30f966442a235411dad64fe22580895f8d7f4b67cc70a4"},
+    {file = "PyGLM-2.7.2-cp312-cp312-musllinux_1_1_x86_64.whl", hash = "sha256:04803e7481eb10a12842f3ac336ee8f4b07156d74588a8ba5c03089677856ba7"},
+    {file = "PyGLM-2.7.2-cp312-cp312-win32.whl", hash = "sha256:9d2d6c7c73b33745b94031f9199d222944c4d69be9271c676f0cbbccbf217609"},
+    {file = "PyGLM-2.7.2-cp312-cp312-win_amd64.whl", hash = "sha256:29f8b321ce2021534738d5778b124b7d1efb6c8b7692a4ce745a85ec4e6fd85f"},
+    {file = "PyGLM-2.7.2-cp312-cp312-win_arm64.whl", hash = "sha256:7f1ab14bb46935055a765213a4536ce017870a102ffbb49b925dba9bb7de421b"},
+    {file = "PyGLM-2.7.2-cp38-cp38-macosx_10_9_x86_64.whl", hash = "sha256:6953d1c4205834dd3d64d3d022cbfb89ce99f8ea7e68f63f63458338836f1486"},
+    {file = "PyGLM-2.7.2-cp38-cp38-macosx_11_0_arm64.whl", hash = "sha256:b511aefdf09ef2cbe53ffc0b19075460210e13627f7a9496fb14e181bc6096d8"},
+    {file = "PyGLM-2.7.2-cp38-cp38-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:054d87d1509c17bcdc67d7e65b1fe3a593c1f92ffebd6e6e221e4623f1bcbbb3"},
+    {file = "PyGLM-2.7.2-cp38-cp38-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:d7f88cae54783a2adf40352507a401ba3654264d207794ea9190a6b0d503bec1"},
+    {file = "PyGLM-2.7.2-cp38-cp38-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:23a3082d2219caf4ef5e3d1a4fd32d9753070fd40ffbebbc7c21d2b3b2cfc203"},
+    {file = "PyGLM-2.7.2-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:51ccf3d92e1bba3374604c229a41bd64ab74e8924cec851576d866743af22349"},
+    {file = "PyGLM-2.7.2-cp38-cp38-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:2e79b77507abdb146bef260efaf0141ea946bc3b96926152faf3b1b6a38d4f8d"},
+    {file = "PyGLM-2.7.2-cp38-cp38-manylinux_2_27_s390x.manylinux_2_28_s390x.whl", hash = "sha256:4c0119f532b2d5cd9bebfb686bc34b245292256afa35d6a7fc558e21bdde7609"},
+    {file = "PyGLM-2.7.2-cp38-cp38-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:c7e8c36e6929f3234c15d40f66e6c435ac7044990a81ef4ea7827ad26130fe27"},
+    {file = "PyGLM-2.7.2-cp38-cp38-musllinux_1_1_aarch64.whl", hash = "sha256:fb16e8493560bdaa6c5d9dc93020cad4226356471213e6d2d6eab4db73c062e4"},
+    {file = "PyGLM-2.7.2-cp38-cp38-musllinux_1_1_i686.whl", hash = "sha256:b27cafacf0bb40735a3073aee95f23928d519705ad72b4859df052cea1843b12"},
+    {file = "PyGLM-2.7.2-cp38-cp38-musllinux_1_1_s390x.whl", hash = "sha256:bbcfb3d28de43b2fb6a3cc05cf8be34570d22c488d1c91cd289bafac771b524b"},
+    {file = "PyGLM-2.7.2-cp38-cp38-musllinux_1_1_x86_64.whl", hash = "sha256:39cab97a88dd04b5890adbe90cb83a28e2e1298cf4403ee0d7d4ec8af8b04619"},
+    {file = "PyGLM-2.7.2-cp38-cp38-win32.whl", hash = "sha256:229c8050d5b8370bbfb1af4a70c78c3be0208c01db32d31d15cecccf9570e695"},
+    {file = "PyGLM-2.7.2-cp38-cp38-win_amd64.whl", hash = "sha256:6bd4f15f07772554e2a50fdb805050fbc38a150e5a6548bb1371f923394bdcf4"},
+    {file = "PyGLM-2.7.2-cp39-cp39-macosx_10_9_x86_64.whl", hash = "sha256:0d7a0ce215f77e9c3cdb46a5c134e47c4a7c50531ee8b099d63ad742c6ff61de"},
+    {file = "PyGLM-2.7.2-cp39-cp39-macosx_11_0_arm64.whl", hash = "sha256:f3190b103f88b9bcc881c36a3f37271c5587918cdc3e35d4fb38e5f6ee865ef4"},
+    {file = "PyGLM-2.7.2-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:c72c12f6fdc509af4d717dc729d8e4dbd83243c57f7e284ad11534438f080549"},
+    {file = "PyGLM-2.7.2-cp39-cp39-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:e788c69bbe948cb9db142eeaff62025a9475dd5b57435fd696a71b5259287dc0"},
+    {file = "PyGLM-2.7.2-cp39-cp39-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:79f70f52f5ef76a574a68b93c6983d3027739f01802d5694a3e774b7de5bafd9"},
+    {file = "PyGLM-2.7.2-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:a0ea75b21ab29b33f603fb5441adcafd81aa83a31b77b7ca33a65c9755b57706"},
+    {file = "PyGLM-2.7.2-cp39-cp39-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:f8ff87bd4c39d7787e1da95c7d3167f146336e87ef6107997daff40a558bf08c"},
+    {file = "PyGLM-2.7.2-cp39-cp39-manylinux_2_27_s390x.manylinux_2_28_s390x.whl", hash = "sha256:de7dbcd4f2a8bb851c845ce947cdd604f1d78f69733410c65a739422be6bae15"},
+    {file = "PyGLM-2.7.2-cp39-cp39-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4cf4d588a9bccf40977e19b847b81e239581674fecbbb525a23eac9d66ddee30"},
+    {file = "PyGLM-2.7.2-cp39-cp39-musllinux_1_1_aarch64.whl", hash = "sha256:4600c596e362b5f4173d2b874a9c1599b9ae6024e69c36288fa9f15957710c35"},
+    {file = "PyGLM-2.7.2-cp39-cp39-musllinux_1_1_i686.whl", hash = "sha256:8394acb82b743fd43ae1283a9815094aa447e9016a1c4b1e3da83152acec39ae"},
+    {file = "PyGLM-2.7.2-cp39-cp39-musllinux_1_1_s390x.whl", hash = "sha256:69e80a9bc3c5aa9ca9550ceef179e9a29b1a8eb9443b229a7f55144b44c70684"},
+    {file = "PyGLM-2.7.2-cp39-cp39-musllinux_1_1_x86_64.whl", hash = "sha256:f0c77c0b5751206e870dba5c9a4d1105984b35d0f7de94b37a4d4d450d6079fc"},
+    {file = "PyGLM-2.7.2-cp39-cp39-win32.whl", hash = "sha256:2b40075c6a020cb64dd3d93fd41886b75f5d0efa099f45383b486a3c1e81d608"},
+    {file = "PyGLM-2.7.2-cp39-cp39-win_amd64.whl", hash = "sha256:123d5b00f16e575575667b6cd4211ff8589c03bcba6ed14ac9ec4346a25486f9"},
+    {file = "PyGLM-2.7.2-cp39-cp39-win_arm64.whl", hash = "sha256:233f67e6fb28ad5ec7e62c5d9340e32245671c5f5f75deb6dffb51d56ceaf717"},
+    {file = "pyglm-2.7.2.tar.gz", hash = "sha256:041e55860e34228f44d03bb448da30e0a6a1dc7e3b36da6a9229751c2baf0475"},
+]
+
+[[package]]
 name = "pyopengl"
 version = "3.1.7"
 description = "Standard OpenGL bindings for Python"
@@ -573,4 +662,4 @@ tests = ["flake8", "pytest", "pytest-cov"]
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.12"
-content-hash = "da9533964fc5af233900f2b12d7ddd13494b6b24beee2e8e51153968a7662028"
+content-hash = "537208ef86358ce3a1b7a10b3db757ec0d7f96f49bce731390ef10da29eb70c9"

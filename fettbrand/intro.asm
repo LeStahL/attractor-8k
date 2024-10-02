@@ -8,6 +8,7 @@
 %define UNIFORM_LOCATION_ICHANNEL1 4
 %define UNIFORM_LOCATION_IPARAM 5
 %define UNIFORM_LOCATION_IOFFSET 6
+%define UNIFORM_LOCATION_IKICKSCALE 7
 
 %define CDS_FULLSCREEN 0x4
 %define PFD_DRAW_TO_WINDOW 0x4
@@ -166,9 +167,9 @@ section gluniform2f data
 gluniform2f:
     db "glUniform2f", 0
 
-section gluniform4f data
-gluniform4f:
-    db "glUniform4f", 0
+section gluniform4fv data
+gluniform4fv:
+    db "glUniform4fv", 0
 
 section glgenframebuffers data
 glgenframebuffers:
@@ -226,10 +227,11 @@ section sound_buffer bss
 sound_buffer:
 	resb SU_LENGTH_IN_SAMPLES * SU_SAMPLE_SIZE * SU_CHANNEL_COUNT
 
+%define SYNC_DELAY 0
 section syncBuf bss
     global syncBuf
 syncBuf:
-    resb SU_LENGTH_IN_SAMPLES * SU_SAMPLE_SIZE
+    resb (SYNC_DELAY >> 8) * SU_NUMSYNCS + SU_SYNCBUFFER_LENGTH
 
 section wave_out_handle bss
 wave_out_handle:
@@ -354,9 +356,9 @@ _WinMainCRTStartup:
     call _wglGetProcAddress@4
     mov dword [gluniform2f], eax
 
-    push gluniform4f
+    push gluniform4fv
     call _wglGetProcAddress@4
-    mov dword [gluniform4f], eax
+    mov dword [gluniform4fv], eax
 
     push glgenframebuffers
     call _wglGetProcAddress@4
@@ -497,17 +499,28 @@ main_loop:
     push UNIFORM_LOCATION_ISAMPLE
     call dword [gluniform1i]
 
+    ; get current sync track value:
+    ; determine parameter index from sync track value
+    mov ebp, dword [sample]
+    add ebp, SYNC_DELAY
+    shr ebp, 8
+    imul ebp, SU_NUMSYNCS
+    lea ebp, dword [syncBuf + ebp]
+
+    push dword [ebp]
+    push UNIFORM_LOCATION_IKICKSCALE
+    call dword [gluniform1i]
+    add ebp, 4 ; Consumed one sync value
+
     ; ("glUniform4fv"))(0, 8, &syncBuf[((MMTime.u.sample + SYNC_DELAY) >> 8) * SU_NUMSYNCS]);
-
-    ; Set parameter uniforms
-    
-    times 4 push __float32__(0.5)
+    push ebp
     push UNIFORM_LOCATION_IPARAM
-    call dword [gluniform4f]
+    call dword [gluniform4fv]
+    add ebp, 16 ; Consumed 4 sync values
 
-    times 4 push __float32__(0.5)
+    push ebp
     push UNIFORM_LOCATION_IOFFSET
-    call dword [gluniform4f]
+    call dword [gluniform4fv]
 
     mov ebp, 0
 texture_draw_loop:

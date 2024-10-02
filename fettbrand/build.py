@@ -19,27 +19,7 @@ if __name__ == '__main__':
     parser.add_argument('-n', default='nasm', dest='nasm')
     parser.add_argument('-c', dest='crinkler')
     parser.add_argument('-f', dest='ffmpeg')
-    parser.add_argument('-p', default=str(files(fettbrand) / 'parameters.toml'), dest='parametersFile')
     args: Namespace = parser.parse_args()
-
-    # Generate parameters assembly
-    environment: Environment = Environment(
-        loader=FileSystemLoader(
-            (files(fettbrand) / '__init__.py').parent,
-        ),
-        autoescape=select_autoescape(),
-        keep_trailing_newline=True,
-    )
-    parametersASMTemplate: Template = environment.get_template('parameters.asm.j2')
-    (buildFolder / 'parameters.inc').write_text(parametersASMTemplate.render(
-        parameterSets=list(map(
-            lambda parameterSet: ', '.join(map(
-                lambda parameter: '__float32__({:.6f})'.format(parameter),
-                parameterSet,
-            )),
-            loads(Path(args.parametersFile).read_text())['parameters'],
-        )),
-    ))
 
     # Generate track assembly
     result: CompletedProcess = run([

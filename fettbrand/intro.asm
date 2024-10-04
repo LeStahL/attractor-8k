@@ -46,6 +46,34 @@
 %define GL_RGBA32F 0x8814
 %define GL_RGBA 0x1908
 %define GL_FRAMEBUFFER 0x8D40
+%define FILE_ATTRIBUTE_NORMAL 0x00000080
+%define CREATE_ALWAYS 2
+%define GENERIC_WRITE 0x40000000
+
+section _CreateFileA text
+_CreateFileA:
+	extern _CreateFileA@28
+
+section _WriteFile text
+_WriteFile:
+	extern _WriteFile@20
+
+section _CloseHandle text
+_CloseHandle:
+	extern _CloseHandle@4
+
+section file bss
+file:
+	resd 1
+
+section bytes_written bss
+bytes_written:
+	resd 1
+
+section .data
+; Change the filename over -DFILENAME="yourfilename.wav"
+filename:
+	db "syncTracks", 0
 
 section _ShowCursorA text
 _ShowCursorA:
@@ -168,9 +196,9 @@ section gluniform1i data
 gluniform1i:
     db "glUniform1i", 0
 
-section gluniform2f data
-gluniform2f:
-    db "glUniform2f", 0
+section gluniform2i data
+gluniform2i:
+    db "glUniform2i", 0
 
 section gluniform4fv data
 gluniform4fv:
@@ -191,6 +219,10 @@ glbindframebuffer:
 section glframebuffertexture2d data
 glframebuffertexture2d:
     db "glFramebufferTexture2D", 0
+
+section gluniform4f data
+gluniform4f:
+    db "glUniform4f", 0
 
 section msg bss
 msg:
@@ -230,13 +262,13 @@ devmode_end:
 %include "music.inc"
 section sound_buffer bss
 sound_buffer:
-	resb SU_BUFFER_LENGTH * SU_SAMPLE_SIZE
+	resd SU_BUFFER_LENGTH
 
 %define SYNC_DELAY 0
 section _syncBuf bss
     global _syncBuf
 _syncBuf:
-    resb SU_SYNCBUFFER_LENGTH * SU_SAMPLE_SIZE
+    resd (SYNC_DELAY >> 8) * SU_NUMSYNCS + SU_SYNCBUFFER_LENGTH
 
 section wave_out_handle bss
 wave_out_handle:
@@ -355,9 +387,9 @@ _WinMainCRTStartup:
     call _wglGetProcAddress@4
     mov dword [gluniform1i], eax
 
-    push gluniform2f
+    push gluniform2i
     call _wglGetProcAddress@4
-    mov dword [gluniform2f], eax
+    mov dword [gluniform2i], eax
 
     push gluniform4fv
     call _wglGetProcAddress@4
@@ -378,6 +410,10 @@ _WinMainCRTStartup:
     push glframebuffertexture2d
     call _wglGetProcAddress@4
     mov dword [glframebuffertexture2d], eax
+
+    push gluniform4f
+    call _wglGetProcAddress@4
+    mov dword [gluniform4f], eax
 
     ; Create shader program from source and use it immediately
     push shadersource
@@ -477,10 +513,10 @@ texture_setup_loop:
     jl texture_setup_loop
 
     ; Set resolution uniform
-    push HEIGHT
-    push WIDTH
+    push dword [height]
+    push dword [width]
     push UNIFORM_LOCATION_IRESOLUTION
-    call dword [gluniform2f]
+    call dword [gluniform2i]
 
     ; Play the track
     times 3 push 0
@@ -508,29 +544,65 @@ main_loop:
 
     ; get current sync track value:
     ; determine parameter index from sync track value
-    mov ebp, dword [sample]
-    add ebp, SYNC_DELAY
-    shr ebp, 8
-    mov eax, SU_NUMSYNCS
-    mul ebp
+    ; &syncBuf[((MMTime.u.sample + SYNC_DELAY) >> 8) * SU_NUMSYNCS]
+    mov ebp, dword [sample] ; ebp = sample
+    add ebp, SYNC_DELAY ; ebp = sample + SYNC_DELAY
+    shr ebp, 8 ; ebp = (sample + SYNC_DELAY) >> 8
+    mov eax, SU_NUMSYNCS ; eax = SU_NUMSYNCS
+    mul ebp ; eax = SU_NUMSYNCS * ebp = SU_NUMSYNCS * ((sample + SYNC_DELAY) >> 8)
     lea ebp, dword [_syncBuf + 4 * eax]
 
     push dword [ebp]
+    ; push __float32__(-0.9843137254901961) ; REMOVE
     push UNIFORM_LOCATION_IKICKSCALE
-    call dword [gluniform1i]
+    call dword [gluniform1f]
     add ebp, 4 ; Consumed one sync value
 
     ; ("glUniform4fv"))(0, 8, &_syncBuf[((MMTime.u.sample + SYNC_DELAY) >> 8) * SU_NUMSYNCS]);
-    push ebp
-    push 4
+    ; mov dword [ebp], __float32__(-0.9843137254901961) ; REMOVE
+    ; mov dword [ebp + 4], __float32__(-0.9843137254901961) ; REMOVE
+    ; mov dword [ebp + 8], __float32__(-0.9843137254901961) ; REMOVE
+    ; mov dword [ebp + 12], __float32__(-0.9843137254901961) ; REMOVE
+    push dword [ebp + 12]
+    push dword [ebp + 8]
+    push dword [ebp + 4]
+    push dword [ebp]
+    ; push ebp
+    ; push 4
     push UNIFORM_LOCATION_IPARAM
-    call dword [gluniform4fv]
+    call dword [gluniform4f]
     add ebp, 16 ; Consumed 4 sync values
 
-    push ebp
-    push 4
+    ; mov dword [ebp], __float32__(-0.9843137254901961) ; REMOVE
+    ; mov dword [ebp + 4], __float32__(-0.9843137254901961) ; REMOVE
+    ; mov dword [ebp + 8], __float32__(-0.9843137254901961) ; REMOVE
+    ; mov dword [ebp + 12], __float32__(-0.9843137254901961) ; REMOVE
+    ; push ebp
+    ; push 4
+    push dword [ebp + 12]
+    push dword [ebp + 8]
+    push dword [ebp + 4]
+    push dword [ebp]
     push UNIFORM_LOCATION_IOFFSET
-    call dword [gluniform4fv]
+    call dword [gluniform4f]
+
+    ; push dword __float32__(-0.9843137254901961)
+    ; push dword UNIFORM_LOCATION_IKICKSCALE
+    ; call dword [gluniform1f]
+
+    ; push dword __float32__(-0.9843137254901961)
+    ; push dword __float32__(-0.9843137254901961)
+    ; push dword __float32__(-0.9843137254901961)
+    ; push dword __float32__(-0.9843137254901961)
+    ; push dword UNIFORM_LOCATION_IPARAM
+    ; call dword [gluniform4f]
+
+    ; push dword __float32__(-0.9843137254901961)
+    ; push dword __float32__(-0.9843137254901961)
+    ; push dword __float32__(-0.9843137254901961)
+    ; push dword __float32__(-0.9843137254901961)
+    ; push dword UNIFORM_LOCATION_IOFFSET
+    ; call dword [gluniform4f]
 
     mov ebp, 0
 texture_draw_loop:
@@ -567,6 +639,28 @@ texture_draw_loop:
 
     cmp eax, 0
     je main_loop
+
+    ; Now we open the file and save the sync track.
+	push 0x0
+	push FILE_ATTRIBUTE_NORMAL
+	push CREATE_ALWAYS
+	push 0x0
+	push 0x0
+	push GENERIC_WRITE
+	push filename
+	call _CreateFileA@28
+	mov dword [file], eax
+	
+	; There we write the actual samples
+	push 0x0
+	push bytes_written
+	push (SYNC_DELAY >> 8) * SU_NUMSYNCS + SU_SYNCBUFFER_LENGTH
+	push _syncBuf
+	push dword [file]
+	call _WriteFile@20
+	
+	push dword [file]
+	call _CloseHandle@4
 
     ; Exit
     push 0

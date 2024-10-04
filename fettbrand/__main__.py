@@ -41,6 +41,7 @@ if __name__ == '__main__':
     parser.add_argument('-f', action='store_true', dest='freeze')
     parser.add_argument('-r', default='784x440', dest='resolution')
     parser.add_argument('-m', action='store_true', dest='mute')
+    parser.add_argument('-s', action='store_true', dest='shader_override')
     args: Namespace = parser.parse_args()
 
     track: Playback = Playback()
@@ -109,7 +110,9 @@ if __name__ == '__main__':
     textures: list[int] = glGenTextures(2)
 
     shader: int = glCreateShader(GL_FRAGMENT_SHADER)
-    glShaderSource(shader, (files(fettbrand) / 'graphics.frag').read_text())
+    if(args.shader_override):
+        print("SHADER OVERRIDDEN")
+    glShaderSource(shader, (((files(fettbrand) /'__init__.py').parent.parent / 'build' / 'minified.plain.frag') if args.shader_override else files(fettbrand) / 'graphics.frag').read_text())
     glCompileShader(shader)
     if glGetShaderiv(shader, GL_COMPILE_STATUS) != GL_TRUE:
         print(glGetShaderInfoLog(shader))
@@ -136,7 +139,7 @@ if __name__ == '__main__':
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, textures[index], 0)
         glUniform1i(UniformLocation.iChannel0.value + index, index)
 
-    glUniform2f(UniformLocation.iResolution.value, *resolution)
+    glUniform2i(UniformLocation.iResolution.value, *resolution)
 
     running: bool = True
 
@@ -182,9 +185,10 @@ if __name__ == '__main__':
             for message in midiInput.iter_pending():
                 if message.type == 'control_change':
                     if message.control < 8:
-                        tracker_value: int = message.value + 2
-                        resulting_float: float = -1. + 2. * tracker_value / 0xFF
-                        shader_param: float = (round(.5 * (resulting_float + 1.) * 0xFF) - 2.) / 0x7F
+                        tracker_value: int = message.value
+                        resulting_float: float = -1. + 2. * tracker_value / 0x7F
+                        # shader_param: float = (round(.5 * (resulting_float + 1.) * 0xFF) - 2.) / 256.
+                        shader_param = (round(.5 * (resulting_float + 1) * 256.) - 2.) * .5 - 1.
                         print('Parameter', message.control, '@', tracker_value, resulting_float, shader_param)
                         # (round(.5 * (iParamUnscaled + 1.) * 255.) - 2.) / 127.
                         parameters[message.control] = resulting_float

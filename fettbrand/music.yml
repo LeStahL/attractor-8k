@@ -33,6 +33,7 @@ score:
           order: [-1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, 1, -1, -1]
           patterns: [[1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1], [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]
         - numvoices: 1
+          effect: true
           order: [-1, -1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, 0, 0, 1, -1, -1, -1]
           patterns: [[72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0]]
         - numvoices: 1
@@ -40,36 +41,36 @@ score:
           patterns: [[36, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1]]
         - numvoices: 1
           effect: true
-          order: [0]
-          patterns: [[2, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 5, 1, 1, 1, 1, 1, 1, 1, 6]]
+          order: [0, 1, 2, 3]
+          patterns: [[2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 6], [3], [4], [5]]
         - numvoices: 1
           effect: true
           order: [0]
-          patterns: [[41]]
+          patterns: [[41, 48, 48, 50, 51, 52, 53, 54, 80, 1, 1, 1, 1, 1, 1, 1, 96, 1, 1, 1, 1, 1, 1, 1, 255]]
         - numvoices: 1
           effect: true
           order: [0]
-          patterns: [[73]]
+          patterns: [[2, 1]]
+        - numvoices: 1
+          effect: true
+          order: [0, 1, 2]
+          patterns: [[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], [5], [5]]
         - numvoices: 1
           effect: true
           order: [0]
-          patterns: [[3]]
+          patterns: [[2]]
         - numvoices: 1
           effect: true
           order: [0]
-          patterns: [[73]]
+          patterns: [[2]]
         - numvoices: 1
           effect: true
           order: [0]
-          patterns: [[73]]
+          patterns: [[2]]
         - numvoices: 1
           effect: true
           order: [0]
-          patterns: [[73]]
-        - numvoices: 1
-          effect: true
-          order: [0]
-          patterns: [[73]]
+          patterns: [[2]]
     rowsperpattern: 64
     length: 25
 patch:
@@ -135,19 +136,6 @@ patch:
         - type: out
           id: 23
           parameters: {gain: 108, stereo: 1}
-        - id: 266
-          parameters: {}
-        - id: 267
-          parameters: {}
-        - type: envelope
-          id: 268
-          parameters: {attack: 64, decay: 0, gain: 64, release: 64, stereo: 0, sustain: 0}
-        - type: sync
-          id: 269
-          parameters: {}
-        - type: pop
-          id: 270
-          parameters: {stereo: 0}
     - name: 02 Rumble
       numvoices: 1
       units:
@@ -289,6 +277,19 @@ patch:
     - name: 06 Bass
       numvoices: 1
       units:
+        - type: envelope
+          id: 268
+          parameters: {attack: 64, decay: 64, gain: 128, release: 64, stereo: 0, sustain: 128}
+        - type: sync
+          id: 269
+          parameters: {}
+        - type: pop
+          id: 270
+          parameters: {stereo: 0}
+        - id: 342
+          parameters: {}
+        - id: 343
+          parameters: {}
         - type: oscillator
           id: 176
           parameters: {color: 64, detune: 64, gain: 12, lfo: 1, looplength: 1009, loopstart: 2752, phase: 0, samplestart: 178400, shape: 13, stereo: 0, transpose: 64, type: 1}
@@ -459,7 +460,7 @@ patch:
         - type: pop
           id: 320
           parameters: {stereo: 0}
-    - name: Duration
+    - name: tmax
       numvoices: 1
       units:
         - type: loadnote
@@ -471,7 +472,7 @@ patch:
         - type: pop
           id: 323
           parameters: {stereo: 0}
-    - name: Precision
+    - name: h
       numvoices: 1
       units:
         - type: loadnote

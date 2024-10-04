@@ -4,16 +4,25 @@ out vec4 out_color;
 
 layout(location = 0) uniform int iSample;
 layout(location = 1) uniform int iPass;
-layout(location = 2) uniform vec2 iResolution;
+layout(location = 2) uniform ivec2 iResolutionInteger;
 layout(location = 3) uniform sampler2D iChannel0;
 layout(location = 4) uniform sampler2D iChannel1;
 layout(location = 5) uniform vec4 iParamUnscaled;
 layout(location = 6) uniform vec4 iOffsetUnscaled;
 layout(location = 7) uniform float iKickScaleUnscaled;
 
-vec4 iParam = (round(.5 * (iParamUnscaled + 1.) * 255.) - 2.) / 127.;
-vec4 iOffset = (round(.5 * (iOffsetUnscaled + 1.) * 255.) - 2.) / 127.;
-float iKickScale = (round(.5 * (iKickScaleUnscaled + 1.) * 255.) - 2.) / 127.;
+
+
+vec2 iResolution = vec2(iResolutionInteger);
+// vec4 iParam = (round(.5 * (iParamUnscaled + 1.) * 255.) - 2.) / 256.;
+vec4 iParam = (((round(.5 * (iParamUnscaled + 1) * 256.) - 2.) * .5 - 1.) / 256.);
+// vec4 iOffset = (round(.5 * (iOffsetUnscaled + 1.) * 255.) - 2.) / 256.;
+vec4 iOffset = ((round(.5 * (iOffsetUnscaled + 1) * 256.) - 2.) * .5 - 1.) / 256.;
+float iKickScale = ((round(.5 * (iKickScaleUnscaled + 1) * 256.) - 2.) * .5 - 1.) / 256.;
+
+// float iKickScale = .1;
+// vec4 iParam = vec4(.1);
+// vec4 iOffset = vec4(.1);
 
 const vec3 c = vec3(1,0,-1);
 float iTime = float(iSample) / 44100.;
@@ -81,21 +90,25 @@ float tmax = 32.;
 //math params
 float pi = 3.14159;
 
-const int iScene = int(mix(0., 5.9999, iParam.w));
+const int SCENE_COUNT = 6;
+const int iScene = int(round(iParam.w * 256.)) % SCENE_COUNT;
 const int SCENE_DOUBLE_SIMPLE = 0;
 const int SCENE_DOUBLE_COMPLEX = 1;
 const int SCENE_SINGLE_MAGNET = 2;
 const int SCENE_FARBRAUSCH_LOGO = 3;
 const int SCENE_RINGS = 4;
 const int SCENE_MFNOISE = 5;
+// int iScene = SCENE_SINGLE_MAGNET;
 
-int iPalette = int(mix(0., 4.9999, iParam.x));
+const int PALETTE_COUNT = 5;
+int iPalette = int(round(iParam.x * 256.)) % PALETTE_COUNT;
 // const int PALETTE_TRIP = 0;
 const int PALETTE_SUNSET_2 = 0;
 const int PALETTE_REDGREEN = 1;
 const int PALETTE_SUNSET = 2;
 const int PALETTE_PINK_TURQOISE = 3;
 const int PALETTE_BROWN = 4;
+// int iPalette = PALETTE_REDGREEN;
 
 const int PASS_SCENE = 0;
 const int PASS_FEEDBACK = 1;
@@ -221,6 +234,8 @@ vec4 f(vec4 t)
         }
         return result;
     }
+    /* Note (@LeStahl): This breaks the shader minifier if removed! */
+    else return c.yyyy;
 }
 
 vec4 step_rk4(vec4 tp)
@@ -459,19 +474,22 @@ void mainImageC( out vec4 fragColor, in vec2 fragCoord )
 void main() {
     if(iPass == PASS_SCENE) {
         mainImageA(out_color, gl_FragCoord.xy);
-        // out_color = vec4(1,0,1,1);
+        // out_color = vec4(1,step(0., length((gl_FragCoord.xy - .5 * iResolution.xy) / iResolution.y) - .5),0,1);
     }
     else if(iPass == PASS_FEEDBACK) {
         mainImageB(out_color, gl_FragCoord.xy);
-        // out_color = texture(iChannel0, gl_FragCoord.xy / iResolution.xy);
-        // out_color = vec4(1,1,0,1);
+    //     // out_color = texture(iChannel0, gl_FragCoord.xy / iResolution.xy);
+    //     // out_color = vec4(1,1,0,1);
     }
-    // else out_color = texture(iChannel1, gl_FragCoord.xy / iResolution.xy);
+    // // else out_color = texture(iChannel1, gl_FragCoord.xy / iResolution.xy);
     else if(iPass == PASS_POST) {
         mainImageC(out_color, gl_FragCoord.xy);
-    //     // out_color = vec4(0,1,1,1);
+    // //     // out_color = vec4(0,1,1,1);
     }
-    else {
-        out_color = vec4(1, 0, 0, 1);
-    }
+    // else {
+    // // out_color = vec4(float(iScene) / float(SCENE_COUNT),0,0,1);
+    // out_color = vec4(iKickScale, 0, 0, 1);
+    // if(iScene == int(iResolution.x)) {
+        // out_color = vec4(1, 0, 0, 1);
+    // }
 }

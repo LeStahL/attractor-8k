@@ -36,6 +36,9 @@ if __name__ == '__main__':
         '{}'.format(str(files(fettbrand) / 'graphics.frag')),
         '-o', '{}'.format(str(buildFolder / 'graphics.inc')),
         '--format', 'nasm',
+        '--preserve-externals',
+        '--preserve-all-globals',
+        '--no-renaming',
     ])
 
     # Assemble sources

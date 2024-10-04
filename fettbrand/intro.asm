@@ -398,8 +398,8 @@ _WinMainCRTStartup:
     call dword [glgenframebuffers]
 
     ; glDrawBuffer(GL_COLOR_ATTACHMENT0);
-    push GL_COLOR_ATTACHMENT0
-    call _glDrawBuffer@4
+    ; push GL_COLOR_ATTACHMENT0
+    ; call _glDrawBuffer@4
 
     ; Texture setup loop
     mov ebp, 0

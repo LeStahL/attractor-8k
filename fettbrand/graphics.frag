@@ -459,14 +459,19 @@ void mainImageC( out vec4 fragColor, in vec2 fragCoord )
 void main() {
     if(iPass == PASS_SCENE) {
         mainImageA(out_color, gl_FragCoord.xy);
-        out_color = vec4(1,0,1,1);
+        // out_color = vec4(1,0,1,1);
     }
-    if(iPass == PASS_FEEDBACK) {
+    else if(iPass == PASS_FEEDBACK) {
         mainImageB(out_color, gl_FragCoord.xy);
-        out_color = vec4(1,1,0,1);
+        // out_color = texture(iChannel0, gl_FragCoord.xy / iResolution.xy);
+        // out_color = vec4(1,1,0,1);
     }
-    if(iPass == PASS_POST) {
+    // else out_color = texture(iChannel1, gl_FragCoord.xy / iResolution.xy);
+    else if(iPass == PASS_POST) {
         mainImageC(out_color, gl_FragCoord.xy);
-        // out_color = vec4(0,1,1,1);
+    //     // out_color = vec4(0,1,1,1);
+    }
+    else {
+        out_color = vec4(1, 0, 0, 1);
     }
 }

@@ -478,7 +478,7 @@ void mainImageB( out vec4 fragColor, in vec2 fragCoord )
     vec2 d = 2. * vec2(
         texture(iChannel1, uv + ex).x - texture(iChannel1, uv - ex).x,
         texture(iChannel1, uv + ey).x - texture(iChannel1, uv - ey).x
-    ) / mix(2.,8., 1.-iFeedbackIntensity) / vec2(ex.x, ey.y) - 1. + 1.3 * iFeedbackIntensity;
+    ) / mix(2.,8., iFeedbackIntensity) / vec2(ex.x, ey.y) - 1. + 1.3 * iFeedbackIntensity;
     
     float ca = .6;
     //vec2 v = mat2(cos(iTime), sin(iTime), -sin(iTime), cos(iTime)) * d; //vec2(d.y, -d.x);

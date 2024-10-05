@@ -161,7 +161,7 @@ patch:
           parameters: {panning: 64, stereo: 0}
         - type: out
           id: 259
-          parameters: {gain: 100, stereo: 1}
+          parameters: {gain: 70, stereo: 1}
     - name: h
       numvoices: 1
       units:
@@ -211,10 +211,10 @@ patch:
           parameters: {amount: 72, port: 0, sendpop: 1, stereo: 0, target: 32, unit: 0, voice: 0}
         - type: envelope
           id: 30
-          parameters: {attack: 0, decay: 70, gain: 128, release: 63, stereo: 0, sustain: 50}
+          parameters: {attack: 0, decay: 63, gain: 128, release: 56, stereo: 0, sustain: 31}
         - type: oscillator
           id: 22
-          parameters: {color: 64, detune: 64, gain: 128, lfo: 0, phase: 0, shape: 65, stereo: 0, transpose: 64, type: 1}
+          parameters: {color: 64, detune: 96, gain: 128, lfo: 0, phase: 0, shape: 65, stereo: 0, transpose: 64, type: 1}
         - type: filter
           id: 32
           parameters: {bandpass: 0, frequency: 12, highpass: 0, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 0}
@@ -250,7 +250,7 @@ patch:
           parameters: {panning: 64, stereo: 0}
         - type: out
           id: 23
-          parameters: {gain: 108, stereo: 1}
+          parameters: {gain: 128, stereo: 1}
     - name: 02 Rumble
       numvoices: 1
       units:
@@ -308,7 +308,7 @@ patch:
           varargs: [66, 78]
         - type: out
           id: 201
-          parameters: {gain: 27, stereo: 1}
+          parameters: {gain: 18, stereo: 1}
     - name: 04 Bug
       numvoices: 1
       units:
@@ -477,7 +477,7 @@ patch:
           varargs: [36, 48]
         - type: out
           id: 265
-          parameters: {gain: 110, stereo: 1}
+          parameters: {gain: 95, stereo: 1}
     - name: 09 OpHat
       numvoices: 1
       units:
@@ -505,7 +505,7 @@ patch:
           varargs: [34, 38]
         - type: out
           id: 264
-          parameters: {gain: 36, stereo: 1}
+          parameters: {gain: 28, stereo: 1}
     - name: Global
       numvoices: 1
       units:
@@ -514,13 +514,13 @@ patch:
           parameters: {channel: 0, stereo: 1}
         - type: filter
           id: 183
-          parameters: {bandpass: 0, frequency: 8, highpass: 1, lowpass: 0, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 1}
+          parameters: {bandpass: 0, frequency: 11, highpass: 1, lowpass: 0, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 1}
         - type: filter
           id: 266
           parameters: {bandpass: 0, frequency: 116, highpass: 0, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 1}
         - type: dbgain
           id: 249
-          parameters: {decibels: 69, stereo: 1}
+          parameters: {decibels: 75, stereo: 1}
         - type: out
           id: 9
           parameters: {gain: 128, stereo: 1}

@@ -3,13 +3,13 @@ rowsperbeat: 4
 score:
     tracks:
         - numvoices: 1
-          order: [-1, -1, -1, -1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -1, -1, -1, -1]
-          patterns: [[43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0], [43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 1, 1, 43, 0], [43, 0], [], [], [], [], [], [], [], [], [0]]
+          order: [-1, -1, -1, -1, 3, 3, 3, 4, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -1, -1, -1, -1]
+          patterns: [[43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0], [43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 43, 1, 0, 1, 1, 1, 43, 0], [43, 0], [43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0], [43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 43, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [], [], [], [], [], [], [0]]
         - numvoices: 1
           order: [-1, -1, -1, -1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, -1, -1]
           patterns: [[0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28], [0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 0, 1, 28, 1, 1, 1, 1, 1]]
         - numvoices: 1
-          order: [-1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1]
+          order: [-1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
           patterns: [[1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74, 1, 74]]
         - numvoices: 1
           order: [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 2, -1, -1, -1, -1]
@@ -30,11 +30,10 @@ score:
           order: [-1, -1, -1, -1, -1, -1, -1, -1, 0, 1, 0, 1, -1, -1, -1, -1, 0, 1, 0, 1, -1, -1, -1, -1]
           patterns: [[57, 0, 57, 1, 0, 1, 57, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 57, 1, 0, 1, 57, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 57, 1, 0, 1, 57, 1, 1, 0, 1, 1, 1, 1, 1, 1, 57, 1, 1, 1, 0, 1, 57, 1, 0, 1, 1, 1, 1, 1, 1, 1], [1, 1, 57, 1, 0, 1, 57, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 57, 1, 0, 1, 57, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 57, 1, 0, 1, 57, 1, 1, 0, 1, 1, 1, 1, 1, 1, 57, 1, 1, 1, 0, 1, 57, 1, 0, 1, 57, 1, 57, 1, 1, 0]]
         - numvoices: 1
-          order: [-1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, 1, -1, -1]
+          order: [-1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1, -1, -1, 1, -1, -1]
           patterns: [[1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1, 1, 1, 72, 1], [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]
         - numvoices: 1
-          effect: true
-          order: [-1, -1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, 0, 0, 1, -1, -1, -1]
+          order: [-1, -1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, -1, -1, -1, -1, 1, -1, 0, 0, 1, -1, -1, -1]
           patterns: [[72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0, 72, 1, 1, 0]]
         - numvoices: 1
           order: [1, -1, -1, -1, -1, -1, -1, -1, 0, -1, 0, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1]
@@ -118,19 +117,19 @@ patch:
           parameters: {panning: 64, stereo: 0}
         - type: envelope
           id: 38
-          parameters: {attack: 34, auxgain: 64, decay: 53, gain: 128, outgain: 64, release: 47, stereo: 0, sustain: 0}
+          parameters: {attack: 39, auxgain: 64, decay: 53, gain: 128, outgain: 64, release: 47, stereo: 0, sustain: 0}
         - type: send
           id: 39
-          parameters: {amount: 73, port: 0, sendpop: 1, stereo: 0, target: 32, unit: 0, voice: 0}
+          parameters: {amount: 72, port: 0, sendpop: 1, stereo: 0, target: 32, unit: 0, voice: 0}
         - type: envelope
           id: 30
-          parameters: {attack: 0, decay: 71, gain: 128, release: 61, stereo: 0, sustain: 56}
+          parameters: {attack: 0, decay: 70, gain: 128, release: 63, stereo: 0, sustain: 50}
         - type: oscillator
           id: 22
-          parameters: {color: 64, detune: 64, gain: 128, lfo: 0, phase: 78, shape: 64, stereo: 0, transpose: 64, type: 1}
+          parameters: {color: 64, detune: 64, gain: 128, lfo: 0, phase: 0, shape: 65, stereo: 0, transpose: 64, type: 1}
         - type: filter
           id: 32
-          parameters: {bandpass: 0, frequency: 16, highpass: 0, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 0}
+          parameters: {bandpass: 0, frequency: 12, highpass: 0, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 0}
         - type: mulp
           id: 31
           parameters: {stereo: 0}
@@ -149,12 +148,15 @@ patch:
         - type: filter
           id: 186
           parameters: {bandpass: 1, frequency: 25, highpass: 0, lowpass: 0, negbandpass: 0, neghighpass: 1, resonance: 128, stereo: 0}
-        - type: filter
-          id: 184
-          parameters: {bandpass: 0, frequency: 104, highpass: 0, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 0}
         - type: addp
           id: 41
           parameters: {stereo: 0}
+        - type: filter
+          id: 184
+          parameters: {bandpass: 0, frequency: 112, highpass: 0, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 0}
+        - type: filter
+          id: 268
+          parameters: {bandpass: 1, frequency: 24, highpass: 1, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 0}
         - type: pan
           id: 24
           parameters: {panning: 64, stereo: 0}
@@ -166,34 +168,34 @@ patch:
       units:
         - type: envelope
           id: 59
-          parameters: {attack: 0, decay: 76, gain: 128, release: 67, stereo: 0, sustain: 87}
+          parameters: {attack: 45, decay: 71, gain: 128, release: 72, stereo: 1, sustain: 69}
         - type: send
           id: 60
-          parameters: {amount: 75, port: 0, sendpop: 1, stereo: 0, target: 58, unit: 0, voice: 0}
+          parameters: {amount: 75, port: 0, sendpop: 1, stereo: 1, target: 58, unit: 0, voice: 0}
         - type: envelope
           id: 52
           parameters: {attack: 65, decay: 50, gain: 128, release: 57, stereo: 1, sustain: 7}
         - type: oscillator
           id: 53
           parameters: {color: 61, detune: 64, gain: 128, looplength: 1003, loopstart: 5463, phase: 0, samplestart: 1598649, shape: 74, stereo: 1, transpose: 38, type: 4, unison: 1}
+        - type: mulp
+          id: 54
+          parameters: {stereo: 1}
         - type: filter
           id: 58
           parameters: {bandpass: 0, frequency: 0, highpass: 0, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 1}
         - type: filter
           id: 150
-          parameters: {bandpass: 0, frequency: 12, highpass: 1, lowpass: 0, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 1}
+          parameters: {bandpass: 0, frequency: 13, highpass: 1, lowpass: 0, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 1}
         - type: filter
           id: 250
-          parameters: {bandpass: 0, frequency: 18, highpass: 0, lowpass: 0, negbandpass: 1, neghighpass: 0, resonance: 128, stereo: 1}
-        - type: mulp
-          id: 54
-          parameters: {stereo: 1}
+          parameters: {bandpass: 0, frequency: 16, highpass: 0, lowpass: 0, negbandpass: 1, neghighpass: 0, resonance: 128, stereo: 1}
         - type: pan
           id: 56
           parameters: {panning: 64, stereo: 1}
         - type: out
           id: 77
-          parameters: {gain: 66, stereo: 1}
+          parameters: {gain: 87, stereo: 1}
     - name: 03 Tamb
       numvoices: 1
       units:
@@ -208,7 +210,7 @@ patch:
           parameters: {stereo: 1}
         - type: filter
           id: 199
-          parameters: {bandpass: 0, frequency: 81, highpass: 1, lowpass: 0, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 1}
+          parameters: {bandpass: 0, frequency: 84, highpass: 1, lowpass: 0, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 1}
         - type: pan
           id: 200
           parameters: {panning: 64, stereo: 1}
@@ -218,7 +220,7 @@ patch:
           varargs: [66, 78]
         - type: out
           id: 201
-          parameters: {gain: 19, stereo: 1}
+          parameters: {gain: 27, stereo: 1}
     - name: 04 Bug
       numvoices: 1
       units:
@@ -316,13 +318,16 @@ patch:
           parameters: {amount: 112, port: 0, sendpop: 1, stereo: 0, target: 177, unit: 0, voice: 0}
         - type: envelope
           id: 165
-          parameters: {attack: 41, decay: 71, gain: 97, release: 68, stereo: 0, sustain: 73}
+          parameters: {attack: 41, decay: 71, gain: 97, release: 67, stereo: 0, sustain: 73}
         - type: oscillator
           id: 166
           parameters: {color: 57, detune: 64, gain: 101, phase: 0, shape: 107, stereo: 0, transpose: 52, type: 1}
         - type: mulp
           id: 167
           parameters: {stereo: 0}
+        - type: filter
+          id: 267
+          parameters: {bandpass: 1, frequency: 33, highpass: 1, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 85, stereo: 0}
         - type: filter
           id: 177
           parameters: {bandpass: 0, frequency: 10, highpass: 1, lowpass: 0, negbandpass: 1, neghighpass: 0, resonance: 128, stereo: 0}
@@ -331,7 +336,7 @@ patch:
           parameters: {panning: 64, stereo: 0}
         - type: out
           id: 259
-          parameters: {gain: 99, stereo: 1}
+          parameters: {gain: 100, stereo: 1}
     - name: 07 Chords
       numvoices: 3
       units:
@@ -376,7 +381,7 @@ patch:
       units:
         - type: envelope
           id: 233
-          parameters: {attack: 0, decay: 61, gain: 128, release: 58, stereo: 1, sustain: 4}
+          parameters: {attack: 39, decay: 61, gain: 128, release: 58, stereo: 1, sustain: 4}
         - type: oscillator
           id: 232
           parameters: {color: 64, detune: 74, gain: 64, looplength: 9890, loopstart: 3310, phase: 0, samplestart: 1688486, shape: 64, stereo: 1, transpose: 64, type: 4}
@@ -410,7 +415,7 @@ patch:
           parameters: {panning: 64, stereo: 1}
         - type: filter
           id: 240
-          parameters: {bandpass: 1, frequency: 118, highpass: 0, lowpass: 0, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 1}
+          parameters: {bandpass: 1, frequency: 112, highpass: 0, lowpass: 0, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 1}
         - type: filter
           id: 245
           parameters: {bandpass: 1, frequency: 64, highpass: 1, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 1}
@@ -433,6 +438,9 @@ patch:
         - type: filter
           id: 183
           parameters: {bandpass: 0, frequency: 8, highpass: 1, lowpass: 0, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 1}
+        - type: filter
+          id: 266
+          parameters: {bandpass: 0, frequency: 116, highpass: 0, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 1}
         - type: dbgain
           id: 249
           parameters: {decibels: 69, stereo: 1}
@@ -443,7 +451,7 @@ patch:
           parameters: {}
         - type: oscillator
           id: 246
-          parameters: {color: 64, detune: 64, gain: 64, lfo: 1, phase: 0, shape: 64, stereo: 1, transpose: 0, type: 0}
+          parameters: {color: 128, detune: 64, gain: 64, lfo: 1, phase: 0, shape: 64, stereo: 1, transpose: 22, type: 0}
         - type: send
           id: 247
           parameters: {amount: 101, port: 0, sendpop: 1, stereo: 1, target: 245, unit: 0, voice: 0}

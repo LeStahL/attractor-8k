@@ -499,7 +499,7 @@ void mainImageB( out vec4 fragColor, in vec2 fragCoord )
     fragColor = mix(
         fragColor, // * .89,
         texture(iChannel0, fragCoord / iResolution.xy),
-        1.-iFeedbackAmount
+        iFeedbackAmount
     );
     // fragColor = texture(iChannel0, fragCoord / iResolution.xy);
 }

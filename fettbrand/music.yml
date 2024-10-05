@@ -70,7 +70,7 @@ score:
         - numvoices: 1
           effect: true
           order: [0]
-          patterns: [[5]]
+          patterns: [[6]]
         - numvoices: 1
           effect: true
           order: [0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
@@ -89,6 +89,19 @@ patch:
     - name: 01 Kick
       numvoices: 1
       units:
+        - type: envelope
+          id: 268
+          parameters: {attack: 46, decay: 64, gain: 128, release: 64, stereo: 0, sustain: 128}
+        - type: sync
+          id: 269
+          parameters: {}
+        - type: pop
+          id: 270
+          parameters: {stereo: 0}
+        - id: 374
+          parameters: {}
+        - id: 375
+          parameters: {}
         - type: envelope
           id: 25
           parameters: {attack: 35, decay: 59, gain: 128, release: 98, stereo: 0, sustain: 1}
@@ -289,15 +302,6 @@ patch:
     - name: 06 Bass
       numvoices: 1
       units:
-        - type: envelope
-          id: 268
-          parameters: {attack: 64, decay: 64, gain: 128, release: 64, stereo: 0, sustain: 128}
-        - type: sync
-          id: 269
-          parameters: {}
-        - type: pop
-          id: 270
-          parameters: {stereo: 0}
         - id: 342
           parameters: {}
         - id: 343

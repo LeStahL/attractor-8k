@@ -45,7 +45,7 @@ vec2 rescale_vec2(vec2 u) {
 vec2 iResolution = vec2(_iResolution);
 vec2 iLastSourceOffset = rescale_vec2(_iLastSourceOffset);
 vec2 iSimulationParameters = rescale_vec2(_iSimulationParameters);
-vec2 iFeedbackAmount = rescale_vec2(_iFeedbackAmount);
+vec2 iFeedbackAmount = vec2(_iFeedbackAmount.x, rescale_float(_iFeedbackAmount.y));
 int iScene = rescale_int(_iScene);
 int iPalette = rescale_int(_iPalette);
 // float iFadeToBlack = rescale_float(_iFadeToBlack);
@@ -464,7 +464,7 @@ void mainImageB( out vec4 fragColor, in vec2 fragCoord )
     vec2 d = 2. * vec2(
         texture(iChannel1, uv + ex).x - texture(iChannel1, uv - ex).x,
         texture(iChannel1, uv + ey).x - texture(iChannel1, uv - ey).x
-    ) / mix(2.,8.,iFeedbackAmount.y) / vec2(ex.x, ey.y) - 1. + .3 * iFeedbackAmount.x;
+    ) / mix(2.,8., 1.-iFeedbackAmount.x) / vec2(ex.x, ey.y) - 1. + 1.3 * iFeedbackAmount.x;
     
     float ca = .6;
     //vec2 v = mat2(cos(iTime), sin(iTime), -sin(iTime), cos(iTime)) * d; //vec2(d.y, -d.x);
@@ -538,5 +538,6 @@ void main() {
     // }
 
     out_color *= iFadeToBlack;
-    // out_color = vec4(iKickScale, 0, 0, 1);
+    // out_color = vec4(iFeedbackAmount.x, 0, 0, 1);
+
 }

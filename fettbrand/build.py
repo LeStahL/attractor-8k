@@ -60,6 +60,7 @@ if __name__ == '__main__':
     result: CompletedProcess = run([
         args.crinkler,
         '/subsystem:windows',
+        '/compmode:veryslow',
         *list(map(lambda sourceFile: '{}.obj'.format(buildFolder / sourceFile.stem), sourceFiles)),
         "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.22621.0\\um\\x86\\OpenGL32.Lib",
         "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.22621.0\\um\\x86\\kernel32.Lib",

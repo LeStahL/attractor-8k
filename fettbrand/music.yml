@@ -161,7 +161,7 @@ patch:
           parameters: {panning: 64, stereo: 0}
         - type: out
           id: 259
-          parameters: {gain: 70, stereo: 1}
+          parameters: {gain: 81, stereo: 1}
     - name: h
       numvoices: 1
       units:
@@ -358,7 +358,7 @@ patch:
           varargs: [15694, 31591]
         - type: out
           id: 47
-          parameters: {gain: 69, stereo: 1}
+          parameters: {gain: 61, stereo: 1}
         - id: 133
           parameters: {}
         - type: envelope
@@ -520,7 +520,7 @@ patch:
           parameters: {bandpass: 0, frequency: 116, highpass: 0, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 1}
         - type: dbgain
           id: 249
-          parameters: {decibels: 75, stereo: 1}
+          parameters: {decibels: 74, stereo: 1}
         - type: out
           id: 9
           parameters: {gain: 128, stereo: 1}

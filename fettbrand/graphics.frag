@@ -4,21 +4,60 @@ out vec4 out_color;
 
 layout(location = 0) uniform int iSample;
 layout(location = 1) uniform int iPass;
-layout(location = 2) uniform ivec2 iResolutionInteger;
+layout(location = 2) uniform ivec2 _iResolution;
 layout(location = 3) uniform sampler2D iChannel0;
 layout(location = 4) uniform sampler2D iChannel1;
-layout(location = 5) uniform vec4 iParamUnscaled;
-layout(location = 6) uniform vec4 iOffsetUnscaled;
-layout(location = 7) uniform float iKickScaleUnscaled;
+layout(location = 5) uniform vec2 _iLastSourceOffset;
+// x: h
+// y: tmax
+layout(location = 6) uniform vec2 _iSimulationParameters;
+// x: per-beat
+// y: gradually
+layout(location = 7) uniform vec2 _iFeedbackAmount;
+layout(location = 8) uniform float _iScene;
+layout(location = 9) uniform float _iPalette;
+layout(location = 10) uniform float _iFadeToBlack;
+layout(location = 11) uniform float _iSourceCount;
+layout(location = 12) uniform float _iFeedbackIntensity;
+layout(location = 13) uniform float _iSourceRadius;
 
+//[
+float rawscale(float u) {
+    return round(.5 * (u + 1.) * 256.) - 2.;
+}
 
+float rescale_float(float u) {
+    return rawscale(u) / 256.;
+}
 
-vec2 iResolution = vec2(iResolutionInteger);
+int rescale_int(float u) {
+    return int(rawscale(u));
+}
+vec2 rescale_vec2(vec2 u) {
+    return vec2(
+        rescale_float(u.x),
+        rescale_float(u.y)
+    );
+}
+//]
+
+vec2 iResolution = vec2(_iResolution);
+vec2 iLastSourceOffset = rescale_vec2(_iLastSourceOffset);
+vec2 iSimulationParameters = rescale_vec2(_iSimulationParameters);
+vec2 iFeedbackAmount = rescale_vec2(_iFeedbackAmount);
+int iScene = rescale_int(_iScene);
+int iPalette = rescale_int(_iPalette);
+float iFadeToBlack = rescale_float(_iFadeToBlack);
+int iSourceCount = rescale_int(_iSourceCount);
+float iFeedbackIntensity = rescale_float(_iFeedbackIntensity);
+float iSourceRadius = rescale_float(_iSourceRadius);
+
+// vec2 ratio = iResolution / 3.;
 // vec4 iParam = (round(.5 * (iParamUnscaled + 1.) * 255.) - 2.) / 256.;
-vec4 iParam = (((round(.5 * (iParamUnscaled + 1) * 256.) - 2.) * .5 - 1.) / 256.);
+// vec4 iParam = (((round(.5 * (iParamUnscaled + 1) * 256.) - 2.) * .5 - 1.) / 256.);
 // vec4 iOffset = (round(.5 * (iOffsetUnscaled + 1.) * 255.) - 2.) / 256.;
-vec4 iOffset = ((round(.5 * (iOffsetUnscaled + 1) * 256.) - 2.) * .5 - 1.) / 256.;
-float iKickScale = ((round(.5 * (iKickScaleUnscaled + 1) * 256.) - 2.) * .5 - 1.) / 256.;
+// vec4 iOffset = ((round(.5 * (iOffsetUnscaled + 1) * 256.) - 2.) * .5 - 1.) / 256.;
+// float iKickScale = (round(.5 * (iKickScaleUnscaled + 1) * 256.) - 2.) / 256.;
 
 // float iKickScale = .1;
 // vec4 iParam = vec4(.1);
@@ -71,17 +110,17 @@ float m1 = 3.5;
 float m2 = 0.1;
 float g = 9.81;
 /* Magnet single pendulum parameters */
-float r0 = 1. / sqrt(3.);
-const int SOURCE_COUNT = 3;
-vec2 xtilde[SOURCE_COUNT];
-float ttilde[SOURCE_COUNT];
+const int MAX_SOURCE_COUNT = 32;
+int SOURCE_COUNT = iSourceCount % MAX_SOURCE_COUNT;
+vec2 xtilde[MAX_SOURCE_COUNT];
+float ttilde[MAX_SOURCE_COUNT];
 float omega0 = 0.5;
 float alpha = 0.2;
 float d = 0.3;
 
 //runge kutta params
-float h = log(mix(exp(1.e-1), exp(3.e-2), iParam.z));
-float tmax = mix(0., 32., iParam.y);
+float h = log(mix(exp(1.e-1), exp(3.e-2), iSimulationParameters.x));
+float tmax = mix(0., 32., iSimulationParameters.y);
 /*
 float h = 1.2e-1;
 float tmax = 32.;
@@ -91,7 +130,7 @@ float tmax = 32.;
 float pi = 3.14159;
 
 const int SCENE_COUNT = 6;
-const int iScene = int(round(iParam.w * 256.)) % SCENE_COUNT;
+// const int iScene = int(round(iParam.w * 256.)) % SCENE_COUNT;
 const int SCENE_DOUBLE_SIMPLE = 0;
 const int SCENE_DOUBLE_COMPLEX = 1;
 const int SCENE_SINGLE_MAGNET = 2;
@@ -101,7 +140,7 @@ const int SCENE_MFNOISE = 5;
 // int iScene = SCENE_SINGLE_MAGNET;
 
 const int PALETTE_COUNT = 5;
-int iPalette = int(round(iParam.x * 256.)) % PALETTE_COUNT;
+// int iPalette = int(round(iParam.x * 256.)) % PALETTE_COUNT;
 // const int PALETTE_TRIP = 0;
 const int PALETTE_SUNSET_2 = 0;
 const int PALETTE_REDGREEN = 1;
@@ -253,23 +292,26 @@ vec2 coord(vec2 fragCoord) {
 
 void mainImageA( out vec4 fragColor, in vec2 fragCoord ) {
     //tmax +=  + floor(2.*iTime) * .2;
+
+    vec2 dx = c.zx * 1./6. * vec2(iResolution.x / iResolution.y, 1.);
     for(int source_index = 0; source_index < SOURCE_COUNT - 1; ++source_index) {
         float phi = 2. * pi * float(source_index) / float(SOURCE_COUNT);
-        xtilde[source_index] = r0 * vec2(cos(phi), sin(phi));
+        xtilde[source_index] = iSourceRadius * vec2(cos(phi), sin(phi));
         ttilde[source_index] = 0.;
     }
-    xtilde[SOURCE_COUNT - 1] = -1. + 2. * iOffset.xy + .1*vec2(cos(iTime), sin(iTime));
+    xtilde[SOURCE_COUNT - 1] = -1. + 2. * iLastSourceOffset.xy + .1*vec2(cos(iTime), sin(iTime));
     ttilde[SOURCE_COUNT - 1] = 0.;
 
-    vec2 uv = coord(fragCoord);
+    vec2 uv = coord(fragCoord) + dx;
     
-    /*
+    //*
     m1 = m1*(1.+sin(iTime));
     m2 = m2*(1.+cos(2.*iTime));
     
     l1 = l1*(1.+sin(iTime));
     l2 = l2*(1.+cos(3.*iTime));
     //*/
+    /*
     m1 = exp(mix(log(1.e-2), log(2.), iOffset.z));
     m1 += m1 * 1.*sin(iTime);
     m2 = exp(mix(log(1.e-2), log(2.), iOffset.w));
@@ -277,7 +319,8 @@ void mainImageA( out vec4 fragColor, in vec2 fragCoord ) {
     
     l1 = 2.+.1*sin(iTime);
     l2 = 1.+.1*cos(3.*iTime);
-    
+    */
+
     vec4 s0 = vec4((uv)*pi*2.,0,0);
     vec4 state = s0;
     float time = 0.;
@@ -338,7 +381,7 @@ void mainImageA( out vec4 fragColor, in vec2 fragCoord ) {
     else if(iScene == SCENE_RINGS) {
         t = (.5+.5*sin(length(x)* 22. * pi - 1. * iTime)) / (1.+5.*length(x));
     } else if(iScene == SCENE_MFNOISE) {
-        t = .5 + .5 * mfnoise(x, 4., 4.e2, iOffset.w);
+        // t = .5 + .5 * mfnoise(x, 4., 4.e2, iOffset.w);
     }
 
     // TODO: Szene zeigen mit Pendel!
@@ -420,7 +463,7 @@ void mainImageB( out vec4 fragColor, in vec2 fragCoord )
     vec2 d = 2. * vec2(
         texture(iChannel1, uv + ex).x - texture(iChannel1, uv - ex).x,
         texture(iChannel1, uv + ey).x - texture(iChannel1, uv - ey).x
-    ) / mix(2.,8.,step(0.,sin(2.*pi*iTime))) / vec2(ex.x, ey.y) - 1. + .3 * iKickScale;
+    ) / mix(2.,8.,iFeedbackAmount.y) / vec2(ex.x, ey.y) - 1. + .3 * iFeedbackAmount.x;
     
     float ca = .6;
     //vec2 v = mat2(cos(iTime), sin(iTime), -sin(iTime), cos(iTime)) * d; //vec2(d.y, -d.x);
@@ -433,7 +476,7 @@ void mainImageB( out vec4 fragColor, in vec2 fragCoord )
         mfnoise(uv + iTime * c.xx + 1337., 12., 12.e2, ca)
     );
     
-    float speed = .9 + .3 * iKickScale;
+    float speed = .9 + 2. * iFeedbackIntensity;
     float fade = 0.01;
     fragColor = (1. - fade) * texture(iChannel1, uv - (v + off) / iResolution.xy * speed) ;
     fragColor -= .03* (2. * hash12(fragCoord) - 1.);
@@ -441,8 +484,9 @@ void mainImageB( out vec4 fragColor, in vec2 fragCoord )
     fragColor = mix(
         fragColor, // * .89,
         texture(iChannel0, fragCoord / iResolution.xy),
-        .1
+        iFeedbackIntensity
     );
+    // fragColor = texture(iChannel0, fragCoord / iResolution.xy);
 }
 
 void mainImageC( out vec4 fragColor, in vec2 fragCoord )
@@ -488,8 +532,10 @@ void main() {
     }
     // else {
     // // out_color = vec4(float(iScene) / float(SCENE_COUNT),0,0,1);
-    // out_color = vec4(iKickScale, 0, 0, 1);
     // if(iScene == int(iResolution.x)) {
         // out_color = vec4(1, 0, 0, 1);
     // }
+
+    out_color *= iFadeToBlack;
+    // out_color = vec4(iKickScale, 0, 0, 1);
 }

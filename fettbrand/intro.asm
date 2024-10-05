@@ -7,15 +7,18 @@
 %define UNIFORM_LOCATION_ICHANNEL0 3
 %define UNIFORM_LOCATION_ICHANNEL1 4
 %define UNIFORM_LOCATION_ILASTSOURCEOFFSET 5
-%define UNIFORM_LOCATION_ISIMULATIONPARAMTERS 6
-%define UNIFORM_LOCATION_IFEEDBACKAMOUNT 7
-%define UNIFORM_LOCATION_ISCENE 8
-%define UNIFORM_LOCATION_IPALETTE 9
-%define UNIFORM_LOCATION_IFADETOBLACK 10
-%define UNIFORM_LOCATION_ISOURCECOUNT 11
-%define UNIFORM_LOCATION_IFEEDBACKINTENSITY 12
-%define UNIFORM_LOCATION_ISOURCERADIUS 13
-%define UNIFORM_LOCATION_ICOLORROTATION 14
+%define UNIFORM_LOCATION_IPERBEATH 6
+%define UNIFORM_LOCATION_IINCREASINGH 7
+%define UNIFORM_LOCATION_ITMAX 8
+%define UNIFORM_LOCATION_IPERBEATFEEDBACK 9
+%define UNIFORM_LOCATION_IINCREASINGFEEDBACK 10
+%define UNIFORM_LOCATION_ISCENE 11
+%define UNIFORM_LOCATION_IPALETTE 12
+%define UNIFORM_LOCATION_IFADETOBLACK 13
+%define UNIFORM_LOCATION_ISOURCECOUNT 14
+%define UNIFORM_LOCATION_IFEEDBACKINTENSITY 15
+%define UNIFORM_LOCATION_ISOURCERADIUS 16
+%define UNIFORM_LOCATION_IJUMP 17
 
 %define CDS_FULLSCREEN 0x4
 %define PFD_DRAW_TO_WINDOW 0x4
@@ -568,39 +571,52 @@ main_loop:
 
     push dword [ebp + 4]
     push dword [ebp]
-    push UNIFORM_LOCATION_IFEEDBACKAMOUNT
+    push UNIFORM_LOCATION_ILASTSOURCEOFFSET
     call dword [gluniform2f]
     add ebp, 8
 
     push dword [ebp]
-    push UNIFORM_LOCATION_IPALETTE
+    push UNIFORM_LOCATION_IPERBEATH
     call dword [gluniform1f]
-    add ebp, 4 ; Consumed one sync value
+    add ebp, 4
+
+    push dword [ebp]
+    push UNIFORM_LOCATION_IINCREASINGH
+    call dword [gluniform1f]
+    add ebp, 4
+
+    push dword [ebp]
+    push UNIFORM_LOCATION_ITMAX
+    call dword [gluniform1f]
+    add ebp, 4
+
+    push dword [ebp]
+    push UNIFORM_LOCATION_IPERBEATFEEDBACK
+    call dword [gluniform1f]
+    add ebp, 4
+
+    push dword [ebp]
+    push UNIFORM_LOCATION_IINCREASINGFEEDBACK
+    call dword [gluniform1f]
+    add ebp, 4
 
     push dword [ebp]
     push UNIFORM_LOCATION_ISCENE
     call dword [gluniform1f]
     add ebp, 4
 
-    push dword [ebp + 4]
     push dword [ebp]
-    push UNIFORM_LOCATION_ISIMULATIONPARAMTERS
-    call dword [gluniform2f]
-    add ebp, 8
-
-    push dword [ebp + 4]
-    push dword [ebp]
-    push UNIFORM_LOCATION_ILASTSOURCEOFFSET
-    call dword [gluniform2f]
-    add ebp, 8
-
-    push dword [ebp]
-    push UNIFORM_LOCATION_ISOURCECOUNT
+    push UNIFORM_LOCATION_IPALETTE
     call dword [gluniform1f]
     add ebp, 4
 
     push dword [ebp]
-    push UNIFORM_LOCATION_ISOURCERADIUS
+    push UNIFORM_LOCATION_IFADETOBLACK
+    call dword [gluniform1f]
+    add ebp, 4
+
+    push dword [ebp]
+    push UNIFORM_LOCATION_ISOURCECOUNT
     call dword [gluniform1f]
     add ebp, 4
 
@@ -610,7 +626,12 @@ main_loop:
     add ebp, 4
 
     push dword [ebp]
-    push UNIFORM_LOCATION_IFADETOBLACK
+    push UNIFORM_LOCATION_ISOURCERADIUS
+    call dword [gluniform1f]
+    add ebp, 4
+
+    push dword [ebp]
+    push UNIFORM_LOCATION_IJUMP
     call dword [gluniform1f]
     add ebp, 4
 

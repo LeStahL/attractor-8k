@@ -19,6 +19,7 @@ layout(location = 13) uniform float iFadeToBlack;
 layout(location = 14) uniform float _iSourceCount;
 layout(location = 15) uniform float _iFeedbackIntensity;
 layout(location = 16) uniform float _iSourceRadius;
+layout(location = 17) uniform float _iJump;
 // layout(location = 14) uniform float _iColorRotation;
 
 // Returns [0..254]
@@ -65,6 +66,7 @@ int iSourceCount = rescale_int(_iSourceCount);
 float iFeedbackIntensity = rescale_float(_iFeedbackIntensity);
 float iSourceRadius = rescale_float(_iSourceRadius);
 float iMixedFeedbackAmount = iFeedbackAmount;
+float iJump = rescale_float(_iJump);
 // vec2 ratio = iResolution / 3.;
 // vec4 iParam = (round(.5 * (iParamUnscaled + 1.) * 255.) - 2.) / 256.;
 // vec4 iParam = (((round(.5 * (iParamUnscaled + 1) * 256.) - 2.) * .5 - 1.) / 256.);
@@ -306,7 +308,7 @@ vec2 coord(vec2 fragCoord) {
 void mainImageA( out vec4 fragColor, in vec2 fragCoord ) {
     //tmax +=  + floor(2.*iTime) * .2;
 
-    vec2 dx = c.zx * 1./6. * vec2(iResolution.x / iResolution.y, 1.);
+    vec2 dx = mix(c.xz, c.zx, round(iJump)) * 1./6. * vec2(iResolution.x / iResolution.y, 1.);
     for(int source_index = 0; source_index < SOURCE_COUNT - 1; ++source_index) {
         float phi = 2. * pi * float(source_index) / float(SOURCE_COUNT);
         xtilde[source_index] = iSourceRadius * vec2(cos(phi), sin(phi));
@@ -476,7 +478,7 @@ void mainImageB( out vec4 fragColor, in vec2 fragCoord )
     vec2 d = 2. * vec2(
         texture(iChannel1, uv + ex).x - texture(iChannel1, uv - ex).x,
         texture(iChannel1, uv + ey).x - texture(iChannel1, uv - ey).x
-    ) / mix(2.,8., 1.-iMixedFeedbackAmount) / vec2(ex.x, ey.y) - 1. + 1.3 * iMixedFeedbackAmount;
+    ) / mix(2.,8., 1.-iFeedbackIntensity) / vec2(ex.x, ey.y) - 1. + 1.3 * iFeedbackIntensity;
     
     float ca = .6;
     //vec2 v = mat2(cos(iTime), sin(iTime), -sin(iTime), cos(iTime)) * d; //vec2(d.y, -d.x);
@@ -489,7 +491,7 @@ void mainImageB( out vec4 fragColor, in vec2 fragCoord )
         mfnoise(uv + iTime * c.xx + 1337., 12., 12.e2, ca)
     );
     
-    float speed = .9 + 4. * iFeedbackIntensity;
+    float speed = .9 + 4. * iFeedbackAmount;
     float fade = 0.01;
     fragColor = (1. - fade) * texture(iChannel1, uv - (v + off) / iResolution.xy * speed) ;
     fragColor -= .03* (2. * hash12(fragCoord) - 1.);
@@ -497,7 +499,7 @@ void mainImageB( out vec4 fragColor, in vec2 fragCoord )
     fragColor = mix(
         fragColor, // * .89,
         texture(iChannel0, fragCoord / iResolution.xy),
-        1.-iFeedbackIntensity
+        1.-iFeedbackAmount
     );
     // fragColor = texture(iChannel0, fragCoord / iResolution.xy);
 }

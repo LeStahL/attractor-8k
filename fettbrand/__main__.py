@@ -160,8 +160,8 @@ if __name__ == '__main__':
 
     while running:
         glUniform1i(UniformLocation.iSample.value, int(track.curr_pos * 44100))
-        ks: float = 8.*pow(sin(track.curr_pos * 2. * pi), 4.)
-        glUniform1f(UniformLocation.iKickSync.value, ks)
+        # ks: float = 8.*pow(sin(track.curr_pos * 2. * pi), 4.)
+        # glUniform1f(UniformLocation.iKickSync.value, ks)
         for index in range(3):
             glBindFramebuffer(GL_FRAMEBUFFER, framebuffers[index])
             glUniform1i(UniformLocation.iPass.value, index)
@@ -180,6 +180,7 @@ if __name__ == '__main__':
 
                 # F4 saves the params
                 if event.key == pygame.K_F4:
+                    # gluniform1f()
                     parameterFile: Path = files(fettbrand) / 'parameters.toml'
                     tomlObject: dict = loads(parameterFile.read_text()) if parameterFile.exists() else {
                         'parameters': [],
@@ -198,8 +199,12 @@ if __name__ == '__main__':
                         print('Parameter', message.control, '@', tracker_value, resulting_float, shader_param)
                         # (round(.5 * (iParamUnscaled + 1.) * 255.) - 2.) / 127.
                         parameters[message.control] = resulting_float
-                        glUniform4f(UniformLocation.iParam.value, *parameters[:4])
-                        glUniform4f(UniformLocation.iOffset.value, *parameters[4:])
+                        glUniform2f(UniformLocation.iLastSourceOffset.value, *parameters[:2])
+                        glUniform2f(UniformLocation.iSimulationParameters.value, *parameters[2:4])
+                        glUniform2f(UniformLocation.iFeedbackAmount.value, *parameters[4:6])
+                        glUniform1f(UniformLocation.iFeedbackIntensity.value, parameters[6])
+                        glUniform1f(UniformLocation.iSourceCount.value, parameters[7])
+                        glUniform1f(UniformLocation.iFadeToBlack.value, 1.)
 
         clock.tick(60.)
 

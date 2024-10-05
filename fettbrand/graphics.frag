@@ -8,18 +8,17 @@ layout(location = 2) uniform ivec2 _iResolution;
 layout(location = 3) uniform sampler2D iChannel0;
 layout(location = 4) uniform sampler2D iChannel1;
 layout(location = 5) uniform vec2 _iLastSourceOffset;
-// x: h
-// y: tmax
-layout(location = 6) uniform vec2 _iSimulationParameters;
-// x: per-beat
-// y: gradually
-layout(location = 7) uniform vec2 _iFeedbackAmount;
-layout(location = 8) uniform float _iScene;
-layout(location = 9) uniform float _iPalette;
-layout(location = 10) uniform float iFadeToBlack;
-layout(location = 11) uniform float _iSourceCount;
-layout(location = 12) uniform float _iFeedbackIntensity;
-layout(location = 13) uniform float _iSourceRadius;
+layout(location = 6) uniform float _iPerBeatH;
+layout(location = 7) uniform float _iIncreasingH;
+layout(location = 8) uniform float _iTMax;
+layout(location = 9) uniform float _iPerBeatFeedback;
+layout(location = 10) uniform float _iIncreasingFeedback;
+layout(location = 11) uniform float _iScene;
+layout(location = 12) uniform float _iPalette;
+layout(location = 13) uniform float iFadeToBlack;
+layout(location = 14) uniform float _iSourceCount;
+layout(location = 15) uniform float _iFeedbackIntensity;
+layout(location = 16) uniform float _iSourceRadius;
 // layout(location = 14) uniform float _iColorRotation;
 
 // Returns [0..254]
@@ -45,8 +44,19 @@ vec2 rescale_vec2(vec2 u) {
 
 vec2 iResolution = vec2(_iResolution);
 vec2 iLastSourceOffset = rescale_vec2(_iLastSourceOffset);
-vec2 iSimulationParameters = rescale_vec2(_iSimulationParameters);
-vec2 iFeedbackAmount = vec2(_iFeedbackAmount.x, rescale_float(_iFeedbackAmount.y));
+vec2 iSimulationParameters = vec2(
+    mix(
+        rescale_float(_iIncreasingH),
+        _iPerBeatH,
+        .5
+    ),
+    rescale_float(_iTMax)
+);
+float iFeedbackAmount = mix(
+    _iPerBeatFeedback,
+    rescale_float(_iIncreasingFeedback),
+    .5
+);
 int iScene = rescale_int(_iScene);
 // int iColorRotation = rescale_int(_iColorRotation);
 int iPalette = rescale_int(_iPalette);
@@ -54,7 +64,7 @@ int iPalette = rescale_int(_iPalette);
 int iSourceCount = rescale_int(_iSourceCount);
 float iFeedbackIntensity = rescale_float(_iFeedbackIntensity);
 float iSourceRadius = rescale_float(_iSourceRadius);
-float iMixedFeedbackAmount = mix(iFeedbackAmount.x, iFeedbackAmount.y, iFeedbackAmount.y);
+float iMixedFeedbackAmount = iFeedbackAmount;
 // vec2 ratio = iResolution / 3.;
 // vec4 iParam = (round(.5 * (iParamUnscaled + 1.) * 255.) - 2.) / 256.;
 // vec4 iParam = (((round(.5 * (iParamUnscaled + 1) * 256.) - 2.) * .5 - 1.) / 256.);
@@ -122,8 +132,8 @@ float alpha = 0.2;
 float d = 0.3;
 
 //runge kutta params
-float h = log(mix(exp(1.e-1), exp(3.e-2), iSimulationParameters.y));
-float tmax = mix(0., 32., iSimulationParameters.x);
+float h = log(mix(exp(1.e-1), exp(3.e-2), iSimulationParameters.x));
+float tmax = mix(0., 32., iSimulationParameters.y);
 /*
 float h = 1.2e-1;
 float tmax = 32.;
@@ -487,7 +497,7 @@ void mainImageB( out vec4 fragColor, in vec2 fragCoord )
     fragColor = mix(
         fragColor, // * .89,
         texture(iChannel0, fragCoord / iResolution.xy),
-        1.-iMixedFeedbackAmount
+        1.-iFeedbackIntensity
     );
     // fragColor = texture(iChannel0, fragCoord / iResolution.xy);
 }

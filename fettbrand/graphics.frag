@@ -43,6 +43,9 @@ vec2 rescale_vec2(vec2 u) {
 }
 //]
 
+
+const int SCENE_COUNT = 6;
+const int PALETTE_COUNT = 5;
 vec2 iResolution = vec2(_iResolution);
 vec2 iLastSourceOffset = rescale_vec2(_iLastSourceOffset);
 vec2 iSimulationParameters = vec2(
@@ -58,9 +61,9 @@ float iFeedbackAmount = mix(
     rescale_float(_iIncreasingFeedback),
     .5
 );
-int iScene = rescale_int(_iScene);
+int iScene = rescale_int(_iScene) % SCENE_COUNT;
 // int iColorRotation = rescale_int(_iColorRotation);
-int iPalette = rescale_int(_iPalette);
+int iPalette = rescale_int(_iPalette) % PALETTE_COUNT;
 // float iFadeToBlack = rescale_float(_iFadeToBlack);
 int iSourceCount = rescale_int(_iSourceCount);
 float iFeedbackIntensity = rescale_float(_iFeedbackIntensity);
@@ -144,7 +147,6 @@ float tmax = 32.;
 //math params
 float pi = 3.14159;
 
-const int SCENE_COUNT = 6;
 // const int iScene = int(round(iParam.w * 256.)) % SCENE_COUNT;
 const int SCENE_DOUBLE_SIMPLE = 0;
 const int SCENE_DOUBLE_COMPLEX = 1;
@@ -154,7 +156,6 @@ const int SCENE_RINGS = 4;
 const int SCENE_MFNOISE = 5;
 // int iScene = SCENE_SINGLE_MAGNET;
 
-const int PALETTE_COUNT = 5;
 // int iPalette = int(round(iParam.x * 256.)) % PALETTE_COUNT;
 // const int PALETTE_TRIP = 0;
 const int PALETTE_SUNSET_2 = 0;

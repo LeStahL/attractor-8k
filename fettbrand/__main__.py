@@ -28,9 +28,15 @@ class UniformLocation(IntEnum):
     iResolution = 2
     iChannel0 = 3
     iChannel1 = 4
-    iParam = 5
-    iOffset = 6
-    iKickSync = 7
+    iLastSourceOffset = 5
+    iSimulationParameters = 6
+    iFeedbackAmount = 7
+    iScene = 8
+    iPalette = 9
+    iFadeToBlack = 10
+    iSourceCount = 11
+    iFeedbackIntensity = 12
+    iSourceRadius = 13
 
 
 if __name__ == '__main__':

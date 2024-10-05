@@ -13,7 +13,7 @@ if __name__ == '__main__':
     p0 = []
     pa = []
     for group in groups:
-        d = 0
+        d = 5
         p0.append(group[d])
         pa.append(((group[d] + 1) / 4 * 256 - 2) / 254)
         

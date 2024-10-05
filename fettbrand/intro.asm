@@ -56,25 +56,25 @@
 %define CREATE_ALWAYS 2
 %define GENERIC_WRITE 0x40000000
 
-; section _CreateFileA text
-; _CreateFileA:
-; 	extern _CreateFileA@28
+section _CreateFileA text
+_CreateFileA:
+	extern _CreateFileA@28
 
-; section _WriteFile text
-; _WriteFile:
-; 	extern _WriteFile@20
+section _WriteFile text
+_WriteFile:
+	extern _WriteFile@20
 
-; section _CloseHandle text
-; _CloseHandle:
-; 	extern _CloseHandle@4
+section _CloseHandle text
+_CloseHandle:
+	extern _CloseHandle@4
 
-; section file bss
-; file:
-; 	resd 1
+section file bss
+file:
+	resd 1
 
-; section bytes_written bss
-; bytes_written:
-; 	resd 1
+section bytes_written bss
+bytes_written:
+	resd 1
 
 section .data
 ; Change the filename over -DFILENAME="yourfilename.wav"
@@ -649,27 +649,27 @@ texture_draw_loop:
     cmp eax, 0
     je main_loop
 
-    ; ; Now we open the file and save the sync track.
-	; push 0x0
-	; push FILE_ATTRIBUTE_NORMAL
-	; push CREATE_ALWAYS
-	; push 0x0
-	; push 0x0
-	; push GENERIC_WRITE
-	; push filename
-	; call _CreateFileA@28
-	; mov dword [file], eax
+    ; Now we open the file and save the sync track.
+	push 0x0
+	push FILE_ATTRIBUTE_NORMAL
+	push CREATE_ALWAYS
+	push 0x0
+	push 0x0
+	push GENERIC_WRITE
+	push filename
+	call _CreateFileA@28
+	mov dword [file], eax
 	
-	; ; There we write the actual samples
-	; push 0x0
-	; push bytes_written
-	; push (SYNC_DELAY >> 8) * SU_NUMSYNCS + SU_SYNCBUFFER_LENGTH
-	; push _syncBuf
-	; push dword [file]
-	; call _WriteFile@20
+	; There we write the actual samples
+	push 0x0
+	push bytes_written
+	push (SYNC_DELAY >> 8) * SU_NUMSYNCS + SU_SYNCBUFFER_LENGTH
+	push _syncBuf
+	push dword [file]
+	call _WriteFile@20
 	
-	; push dword [file]
-	; call _CloseHandle@4
+	push dword [file]
+	call _CloseHandle@4
 
     ; Exit
     push 0

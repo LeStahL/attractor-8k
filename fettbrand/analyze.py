@@ -3,24 +3,26 @@ from importlib.resources import files
 import fettbrand
 from matplotlib.pyplot import plot, show
 
+LOWER = -0.96875
+UPPER = 2.984375
 
 if __name__ == '__main__':
-    result = Struct("syncRow" / GreedyRange(Array(9, Float32n))).parse(((files(fettbrand) / '__init__.py').parent.parent / 'syncTracks').read_bytes())
+    result = Struct("syncRow" / GreedyRange(Array(12, Float32n))).parse(((files(fettbrand) / '__init__.py').parent.parent / 'syncTracks').read_bytes())
     groups = list(map(lambda line: (list(line)), result['syncRow']))
     
     p0 = []
     pa = []
     for group in groups:
-        d = 1
+        d = 11
         p0.append(group[d])
-        pa.append((round(.5 * (group[d] + 1) * 256.) - 2.) * .5 - 1.)
+        pa.append(((group[d] + 1) / 4 * 256 - 2) / 254)
         
-    # print(p0)
+    print(p0)
     print(pa)
     plot(p0)
     plot(pa)
     
-    # plot(groups, label=list(map(str, range(9))))
+    # plot(groups, label=list(map(str, range(12))))
     show()
     input()
 

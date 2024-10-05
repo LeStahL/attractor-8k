@@ -16,18 +16,19 @@ layout(location = 6) uniform vec2 _iSimulationParameters;
 layout(location = 7) uniform vec2 _iFeedbackAmount;
 layout(location = 8) uniform float _iScene;
 layout(location = 9) uniform float _iPalette;
-layout(location = 10) uniform float _iFadeToBlack;
+layout(location = 10) uniform float iFadeToBlack;
 layout(location = 11) uniform float _iSourceCount;
 layout(location = 12) uniform float _iFeedbackIntensity;
 layout(location = 13) uniform float _iSourceRadius;
 
+// Returns [0..254]
 //[
 float rawscale(float u) {
-    return round(.5 * (u + 1.) * 256.) - 2.;
+    return round((u + 1.) / 4. * 256) - 2.;
 }
 
 float rescale_float(float u) {
-    return rawscale(u) / 256.;
+    return rawscale(u) / 254.;
 }
 
 int rescale_int(float u) {
@@ -47,7 +48,7 @@ vec2 iSimulationParameters = rescale_vec2(_iSimulationParameters);
 vec2 iFeedbackAmount = rescale_vec2(_iFeedbackAmount);
 int iScene = rescale_int(_iScene);
 int iPalette = rescale_int(_iPalette);
-float iFadeToBlack = rescale_float(_iFadeToBlack);
+// float iFadeToBlack = rescale_float(_iFadeToBlack);
 int iSourceCount = rescale_int(_iSourceCount);
 float iFeedbackIntensity = rescale_float(_iFeedbackIntensity);
 float iSourceRadius = rescale_float(_iSourceRadius);

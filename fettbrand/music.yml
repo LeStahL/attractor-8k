@@ -155,7 +155,7 @@ patch:
           id: 184
           parameters: {bandpass: 0, frequency: 112, highpass: 0, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 0}
         - type: filter
-          id: 268
+          id: 376
           parameters: {bandpass: 1, frequency: 24, highpass: 1, lowpass: 1, negbandpass: 0, neghighpass: 0, resonance: 128, stereo: 0}
         - type: pan
           id: 24
@@ -485,6 +485,7 @@ patch:
       numvoices: 1
       units:
         - type: loadnote
+          id: 377
           parameters: {stereo: 0}
         - type: sync
           id: 319

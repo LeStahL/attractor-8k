@@ -245,39 +245,39 @@ float sm(float d) {
 /* system of differential equations */
 vec4 f(vec4 t)
 {
-    if(iScene == SCENE_DOUBLE_SIMPLE) {
-        float dt = t.y - t.x;
-        float m = m2 + m1;
-        vec2 cs = vec2(cos(dt), sin(dt));
-        vec2 cst = sin(t.xy);
-        return vec4(
-            t.zw,
-            (
-                cs.x*g*m2*cst.y
-                -g*m*cst.x
-                +cs.x*cs.y*l1*m2*t.z*t.z
-                +cs.y*l2*m2*t.w*t.w
-            )/(cs.y*cs.y*l1*m2+l1*m1),
-            -(
-                g*m*cst.y
-                -cs.x*g*m*cst.x
-                +cs.y*l1*m*t.z*t.z
-                +cs.x*cs.y*l2*m2*t.w*t.w
-            )/(cs.y*cs.y*l2*m2+l2*m1)
-        );
-    }
-    if(iScene == SCENE_DOUBLE_COMPLEX) {
-        float p0w = (l1*l1*(m1+m2*pow(sin(t.x-t.y),2.)));
-        float C1 = t.z*t.w*sin(t.x-t.y)/p0w;
-        float C2 = (l2*l2*m2*t.z*t.z+l1*l1*(m1+m2)*t.w*t.w-l1*l2*m2*t.z*t.w*cos(t.x-t.y))*sin(2.*(t.x-t.y))/(2.*p0w*p0w);
+    // if(iScene == SCENE_DOUBLE_SIMPLE) {
+    //     float dt = t.y - t.x;
+    //     float m = m2 + m1;
+    //     vec2 cs = vec2(cos(dt), sin(dt));
+    //     vec2 cst = sin(t.xy);
+    //     return vec4(
+    //         t.zw,
+    //         (
+    //             cs.x*g*m2*cst.y
+    //             -g*m*cst.x
+    //             +cs.x*cs.y*l1*m2*t.z*t.z
+    //             +cs.y*l2*m2*t.w*t.w
+    //         )/(cs.y*cs.y*l1*m2+l1*m1),
+    //         -(
+    //             g*m*cst.y
+    //             -cs.x*g*m*cst.x
+    //             +cs.y*l1*m*t.z*t.z
+    //             +cs.x*cs.y*l2*m2*t.w*t.w
+    //         )/(cs.y*cs.y*l2*m2+l2*m1)
+    //     );
+    // }
+    // if(iScene == SCENE_DOUBLE_COMPLEX) {
+    //     float p0w = (l1*l1*(m1+m2*pow(sin(t.x-t.y),2.)));
+    //     float C1 = t.z*t.w*sin(t.x-t.y)/p0w;
+    //     float C2 = (l2*l2*m2*t.z*t.z+l1*l1*(m1+m2)*t.w*t.w-l1*l2*m2*t.z*t.w*cos(t.x-t.y))*sin(2.*(t.x-t.y))/(2.*p0w*p0w);
         
-        return vec4(
-            (l2*t.z-l1*t.w*cos(t.x-t.y))/(l1*p0w),
-            (l1*(m1+m2)*t.w-l2*m2*t.z*cos(t.x-t.y))/(l2*m2*p0w),
-            -(m1+m2)*g*l1*sin(t.x)-C1+C2,
-            -m2*g*l2*sin(t.y)+C1-C2
-        );
-    }
+    //     return vec4(
+    //         (l2*t.z-l1*t.w*cos(t.x-t.y))/(l1*p0w),
+    //         (l1*(m1+m2)*t.w-l2*m2*t.z*cos(t.x-t.y))/(l2*m2*p0w),
+    //         -(m1+m2)*g*l1*sin(t.x)-C1+C2,
+    //         -m2*g*l2*sin(t.y)+C1-C2
+    //     );
+    // }
     if(iScene == SCENE_SINGLE_MAGNET) {
         vec4 result = vec4(
             t.zw,
@@ -290,7 +290,7 @@ vec4 f(vec4 t)
         return result;
     }
     /* Note (@LeStahl): This breaks the shader minifier if removed! */
-    else return c.yyyy;
+    // else return c.yyyy;
 }
 
 vec4 step_rk4(vec4 tp)
@@ -370,14 +370,15 @@ void mainImageA( out vec4 fragColor, in vec2 fragCoord ) {
         for(int i=0; i<n; ++i) {
             t = 4.*log(.2*abs(t));
         }
-    } else {
-        t = length(mod(state.xy + pi, 2. * pi) - pi);
+    } 
+    // else {
+    //     t = length(mod(state.xy + pi, 2. * pi) - pi);
         
-        const int n = 4;
-        for(int i=0; i<n; ++i) {
-            t = log(2.e-1*abs(t));
-        }
-    }
+    //     const int n = 4;
+    //     for(int i=0; i<n; ++i) {
+    //         t = log(2.e-1*abs(t));
+    //     }
+    // }
     // TODO: this could be parameters?
     // int n = int(mix(0., 10., iParam.w));
     // for(int i=0; i<n; ++i) {
@@ -388,17 +389,17 @@ void mainImageA( out vec4 fragColor, in vec2 fragCoord ) {
     
     vec2 x = (fragCoord - .5 * iResolution.xy) / iResolution.y; 
     
-    if(iScene == SCENE_FARBRAUSCH_LOGO) {
-        float p = pi/6.;
-        vec2 y = x - .04 * c.yx;
-        float d = dfarbrausch(6.*mat2(cos(p), -sin(p), sin(p), cos(p))*y)- .02;
-        t = .1 * pow(length(x), 2.) + .5*sm(d);
-    }
-    else if(iScene == SCENE_RINGS) {
-        t = (.5+.5*sin(length(x)* 22. * pi - 1. * iTime)) / (1.+5.*length(x));
-    } else if(iScene == SCENE_MFNOISE) {
-        // t = .5 + .5 * mfnoise(x, 4., 4.e2, iOffset.w);
-    }
+    // if(iScene == SCENE_FARBRAUSCH_LOGO) {
+    //     float p = pi/6.;
+    //     vec2 y = x - .04 * c.yx;
+    //     float d = dfarbrausch(6.*mat2(cos(p), -sin(p), sin(p), cos(p))*y)- .02;
+    //     t = .1 * pow(length(x), 2.) + .5*sm(d);
+    // }
+    // else if(iScene == SCENE_RINGS) {
+    //     t = (.5+.5*sin(length(x)* 22. * pi - 1. * iTime)) / (1.+5.*length(x));
+    // } else if(iScene == SCENE_MFNOISE) {
+    //     // t = .5 + .5 * mfnoise(x, 4., 4.e2, iOffset.w);
+    // }
 
     // TODO: Szene zeigen mit Pendel!
 

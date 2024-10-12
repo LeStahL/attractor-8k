@@ -1,0 +1,1 @@
+ffmpeg -i INPUT_FILE -vf scale=3840x2160:flags=lanczos -c:v libx264 -crf 13 -c:a aac -b:a 512k -preset slow OUTPUT_FILE

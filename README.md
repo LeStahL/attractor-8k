@@ -1,3 +1,10 @@
-# deadline-2024-4k-intro
+# Attractor by Farbrausch
 
-PC4k intro at Deadline 2024
+PC-8k intro at Deadline 2024.
+Code: NR4
+Music: rp
+GFX: Darya
+
+# License
+
+Code is GPLv3, see LICENSE for details.

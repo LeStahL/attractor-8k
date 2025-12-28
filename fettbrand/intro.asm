@@ -1,3 +1,20 @@
+; Attractor by Farbrausch
+; 
+; Copyright (C) 2024 Alexander Kraus <nr4@z10.info>
+; 
+; This program is free software: you can redistribute it and/or modify
+; it under the terms of the GNU General Public License as published by
+; the Free Software Foundation, either version 3 of the License, or
+; (at your option) any later version.
+; 
+; This program is distributed in the hope that it will be useful,
+; but WITHOUT ANY WARRANTY; without even the implied warranty of
+; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+; GNU General Public License for more details.
+; 
+; You should have received a copy of the GNU General Public License
+; along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
 %define WIDTH 1920
 %define HEIGHT 1080
 
@@ -59,31 +76,6 @@
 %define FILE_ATTRIBUTE_NORMAL 0x00000080
 %define CREATE_ALWAYS 2
 %define GENERIC_WRITE 0x40000000
-
-; section _CreateFileA text
-; _CreateFileA:
-; 	extern _CreateFileA@28
-
-; section _WriteFile text
-; _WriteFile:
-; 	extern _WriteFile@20
-
-; section _CloseHandle text
-; _CloseHandle:
-; 	extern _CloseHandle@4
-
-; section file bss
-; file:
-; 	resd 1
-
-; section bytes_written bss
-; bytes_written:
-; 	resd 1
-
-; section .data
-; ; Change the filename over -DFILENAME="yourfilename.wav"
-; filename:
-; 	db "syncTracks", 0
 
 section _ShowCursorA text
 _ShowCursorA:
@@ -558,9 +550,6 @@ main_loop:
 
     ; get current sync track value:
     ; determine parameter index from sync track value
-    ; Note (@LeStahL): gluniform4fv sucks hairy balls and
-    ; hurensohnschniedelscheiße worked for 8h straight not a single bit
-    ; fuckthishit.
     ; &syncBuf[((MMTime.u.sample + SYNC_DELAY) >> 8) * SU_NUMSYNCS]
     mov ebp, dword [sample] ; ebp = sample
     add ebp, SYNC_DELAY ; ebp = sample + SYNC_DELAY
@@ -670,28 +659,6 @@ texture_draw_loop:
 
     cmp eax, 0
     je main_loop
-
-    ; ; Now we open the file and save the sync track.
-	; push 0x0
-	; push FILE_ATTRIBUTE_NORMAL
-	; push CREATE_ALWAYS
-	; push 0x0
-	; push 0x0
-	; push GENERIC_WRITE
-	; push filename
-	; call _CreateFileA@28
-	; mov dword [file], eax
-	
-	; ; There we write the actual samples
-	; push 0x0
-	; push bytes_written
-	; push (SYNC_DELAY >> 8) * SU_NUMSYNCS + SU_SYNCBUFFER_LENGTH
-	; push _syncBuf
-	; push dword [file]
-	; call _WriteFile@20
-	
-	; push dword [file]
-	; call _CloseHandle@4
 
     ; Exit
     push 0
